@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques – Ma petite maison</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  background: #fffaf0;
+  color: #514638;
+}
+main { max-width: 850px; margin: auto; }
+h1 { text-align: center; color: #806344; }
+.subtitle { text-align: center; color: #887b6b; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 30px 0;
+}
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 25px 15px;
+  text-align: center;
+  box-shadow: 0 3px 12px #0000000d;
+}
+.card p { margin: 0 0 12px; }
+.number { font-size: 38px; font-weight: bold; color: #9a7952; }
+.chart {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 35px;
+  align-items: center;
+  gap: 10px;
+  margin: 13px 0;
+  font-size: 13px;
+}
+.track { height: 14px; background: #eee8dd; border-radius: 20px; overflow: hidden; }
+.bar { height: 100%; background: #b49a76; border-radius: 20px; }
+button {
+  display: block;
+  margin: 25px auto 10px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 25px;
+  background: #947653;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+#status { text-align: center; color: #887b6b; font-size: 13px; }
+footer { text-align: center; margin-top: 35px; font-size: 12px; color: #9a8d7c; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🏡 Ma petite maison</h1>
+  <p class="subtitle">Le petit tableau de bord du projet</p>
+
+  <section class="cards">
+    <div class="card">
+      <p>👀 Visites de la page</p>
+      <div class="number" id="visits">—</div>
+    </div>
+    <div class="card">
+      <p>📲 Téléchargements Android</p>
+      <div class="number" id="downloads">—</div>
+    </div>
+  </section>
+
+  <section class="chart">
+    <h2>📈 Visites par jour</h2>
+    <div id="daily">Chargement des statistiques…</div>
+  </section>
+
+  <button onclick="loadStats()">Actualiser les statistiques</button>
+  <p id="status">Connexion en cours…</p>
+  <footer>Ma petite maison – Pierre après pierre ❤️</footer>
+</main>
+
+<script>
+const API = "https://stats-ma-petite-maison.ecureuil85.workers.dev/";
+
+async function loadStats() {
+  const status = document.getElementById("status");
+  status.textContent = "Chargement…";
+
+  try {
+    const response = await fetch(API);
+    if (!response.ok) throw new Error("Erreur serveur : " + response.status);
+
+    const data = await response.json();
+    if (data.error) throw new Error(data.error);
+
+    const total = data.total?.total ?? data.hits?.hits?.[0]?.count ?? 0;
+    document.getElementById("visits").textContent = total;
+    document.getElementById("downloads").textContent = data.downloads ?? 0;
+
+    const rows = data.hits?.hits?.[0]?.stats ?? [];
+    const daily = rows.map(row => {
+      const count = Array.isArray(row.hourly)
+        ? row.hourly.reduce((sum, value) => sum + Number(value || 0), 0)
+        : Number(row.count ?? row.total ?? 0);
+
+      return { day: row.day, count };
+    }).filter(row => row.day);
+
+    daily.sort((a, b) => a.day.localeCompare(b.day));
+    const recent = daily.slice(-14);
+    const max = Math.max(1, ...recent.map(row => row.count));
+
+    document.getElementById("daily").innerHTML = recent.length
+      ? recent.map(row => {
+          const date = new Date(row.day + "T12:00:00").toLocaleDateString("fr-FR", {
+            day: "2-digit", month: "2-digit"
+          });
+          const width = row.count / max * 100;
+          return `<div class="bar-row">
+            <span>${date}</span>
+            <div class="track"><div class="bar" style="width:${width}%"></div></div>
+            <strong>${row.count}</strong>
+          </div>`;
+        }).join("")
+      : "Aucune visite quotidienne disponible pour le moment.";
+
+    status.textContent = "Dernière mise à jour : " + new Date().toLocaleString("fr-FR");
+  } catch (error) {
+    status.textContent = "Impossible de charger les statistiques : " + error.message;
+    document.getElementById("daily").textContent = "Les données ne sont pas disponibles.";
+  }
+}
+
+loadStats();
+</script>
+</body>
+</html>
