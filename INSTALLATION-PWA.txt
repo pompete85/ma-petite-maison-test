@@ -1,0 +1,14 @@
+MA PETITE MAISON — VERSION 89 — COPIE DE TEST INSTALLABLE
+
+IMPORTANT : cette archive est une copie de test. Elle ne modifie pas le site actuellement en ligne.
+
+Pour tester sur GitHub Pages :
+1. Créer un nouveau dépôt public, par exemple ma-petite-maison-test.
+2. Extraire cette archive sur l’ordinateur. Ouvrir le dossier pierre-apres-pierre-2.
+3. Envoyer TOUT le contenu de ce dossier à la racine du nouveau dépôt (index.html, manifest.webmanifest, service-worker.js, les fichiers JS/CSS et assets). Ne pas envoyer le ZIP.
+4. Dans Settings > Pages, choisir Deploy from a branch, branche main, dossier /(root), puis Save.
+5. Attendre la publication. Ouvrir l’adresse GitHub Pages sur le Samsung avec Chrome.
+6. Dans Chrome, menu ⋮ > Installer l’application (ou Ajouter à l’écran d’accueil).
+
+Le mode hors connexion sera actif après le premier chargement complet en ligne. Tester toutes les fonctions avant toute diffusion.
+Pour iPhone : ouvrir le site dans Safari puis Partager > Sur l’écran d’accueil.
