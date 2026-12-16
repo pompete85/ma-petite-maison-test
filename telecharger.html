@@ -48,6 +48,43 @@ h2{color:#8b684b;font-size:22px}
 .steps{text-align:left;padding-left:22px}
 .steps li{margin:12px 0}
 footer{font-size:13px;color:#8b8175;margin-top:30px}
+#privacy-choice{
+  max-width:650px;
+  margin:20px auto;
+  padding:20px;
+  background:#fff;
+  border:1px solid #e5d8c8;
+  border-radius:16px;
+  box-shadow:0 3px 14px #0000000c;
+  text-align:left;
+}
+#privacy-choice p{margin-top:0}
+.privacy-buttons{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.privacy-buttons button{
+  flex:1;
+  min-width:130px;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#accept-statistics{background:#66865d;color:white}
+#reject-statistics{background:#eee8df;color:#51483d}
+#change-choice{
+  border:0;
+  background:none;
+  color:#66865d;
+  text-decoration:underline;
+  cursor:pointer;
+  font:inherit;
+  margin-top:12px;
+}
 </style>
 </head>
 <body>
@@ -88,7 +125,95 @@ footer{font-size:13px;color:#8b8175;margin-top:30px}
 
   <footer>
     Ma petite maison — Pierre après pierre ❤️
+    <br>
+    <button id="change-choice" type="button">
+      Modifier mon choix concernant les statistiques
+    </button>
   </footer>
 </main>
+
+<section id="privacy-choice" aria-label="Choix concernant les statistiques" hidden>
+  <h2>🌷 Un petit choix concernant les statistiques</h2>
+  <p>
+    Pour améliorer Ma petite maison, j'aimerais connaître le nombre
+    de visites de cette page grâce à Google Analytics.
+    Ces statistiques ne sont activées que si tu les acceptes.
+  </p>
+  <p>
+    Tu peux refuser et télécharger l'application normalement.
+    Ton choix pourra être modifié à tout moment.
+  </p>
+  <div class="privacy-buttons">
+    <button id="accept-statistics" type="button">
+      Accepter les statistiques
+    </button>
+    <button id="reject-statistics" type="button">
+      Refuser
+    </button>
+  </div>
+</section>
+
+<script>
+(function(){
+  const measurementId = "G-0SYY1E58ZK";
+  const storageKey = "maPetiteMaisonAnalyticsConsent";
+  const panel = document.getElementById("privacy-choice");
+
+  function loadAnalytics(){
+    if(window.analyticsLoaded) return;
+    window.analyticsLoaded = true;
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+    document.head.appendChild(script);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    window.gtag = gtag;
+
+    gtag("js", new Date());
+    gtag("config", measurementId);
+  }
+
+  function showPanel(){
+    panel.hidden = false;
+  }
+
+  function hidePanel(){
+    panel.hidden = true;
+  }
+
+  document.getElementById("accept-statistics").addEventListener("click",function(){
+    try{
+      localStorage.setItem(storageKey,"accepted");
+    }catch(e){}
+    hidePanel();
+    loadAnalytics();
+  });
+
+  document.getElementById("reject-statistics").addEventListener("click",function(){
+    try{
+      localStorage.setItem(storageKey,"rejected");
+    }catch(e){}
+    hidePanel();
+  });
+
+  document.getElementById("change-choice").addEventListener("click",function(){
+    showPanel();
+  });
+
+  let choice = null;
+  try{
+    choice = localStorage.getItem(storageKey);
+  }catch(e){}
+
+  if(choice === "accepted"){
+    loadAnalytics();
+  }else if(choice !== "rejected"){
+    showPanel();
+  }
+})();
+</script>
 </body>
 </html>
