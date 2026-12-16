@@ -6,8 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fffaf0">
 <title>Télécharger Ma petite maison</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
@@ -15,16 +17,21 @@ body{
   color:#51483d;
   line-height:1.6;
 }
+
 main{
   max-width:650px;
   margin:auto;
   padding:25px 18px 45px;
   text-align:center;
 }
+
 .house{font-size:65px;margin:12px 0}
+
 h1{color:#8b684b;font-size:30px;line-height:1.2}
 h2{color:#8b684b;font-size:22px}
+
 .intro{font-size:18px}
+
 .card{
   background:white;
   padding:22px;
@@ -32,6 +39,7 @@ h2{color:#8b684b;font-size:22px}
   margin:22px 0;
   box-shadow:0 3px 14px #0000000c;
 }
+
 .download{
   display:block;
   background:#66865d;
@@ -43,54 +51,70 @@ h2{color:#8b684b;font-size:22px}
   border-radius:14px;
   margin:18px 0 8px;
 }
+
 .download:active{transform:scale(.98)}
+
 .small{font-size:13px;color:#81776b}
+
 .steps{text-align:left;padding-left:22px}
 .steps li{margin:12px 0}
-footer{font-size:13px;color:#8b8175;margin-top:30px}
+
+footer{
+  font-size:13px;
+  color:#8b8175;
+  margin-top:30px;
+}
+
 #privacy-choice{
-  max-width:650px;
-  margin:20px auto;
-  padding:20px;
-  background:#fff;
-  border:1px solid #e5d8c8;
-  border-radius:16px;
-  box-shadow:0 3px 14px #0000000c;
+  background:#fffaf0;
+  border:1px solid #e8ddcc;
+  border-radius:14px;
+  padding:15px;
+  margin:20px 0;
   text-align:left;
 }
-#privacy-choice p{margin-top:0}
+
+#privacy-choice p{font-size:14px;margin:5px 0 12px}
+
 .privacy-buttons{
   display:flex;
   gap:10px;
   flex-wrap:wrap;
 }
+
 .privacy-buttons button{
   flex:1;
-  min-width:130px;
-  padding:12px;
+  min-width:110px;
+  padding:11px;
   border:0;
-  border-radius:10px;
-  font-size:15px;
+  border-radius:9px;
   font-weight:bold;
   cursor:pointer;
+  font-size:14px;
 }
-#accept-statistics{background:#66865d;color:white}
-#reject-statistics{background:#eee8df;color:#51483d}
+
+#accept-analytics{background:#66865d;color:white}
+#reject-analytics{background:#e8e1d7;color:#51483d}
+
 #change-choice{
-  border:0;
   background:none;
+  border:0;
   color:#66865d;
   text-decoration:underline;
   cursor:pointer;
-  font:inherit;
-  margin-top:12px;
+  font-size:13px;
+  margin-top:10px;
 }
 </style>
 </head>
+
 <body>
 <main>
+
   <div class="house">🏡</div>
+
   <h1>Ma petite maison</h1>
+
   <p class="intro">
     Chaque jour sans cigarette, une pierre en moins.
     Construis ta petite maison, à ton rythme.
@@ -98,19 +122,48 @@ footer{font-size:13px;color:#8b8175;margin-top:30px}
 
   <section class="card">
     <h2>❤️ Une application gratuite</h2>
+
     <p>
       Un petit compagnon pour avancer vers une vie sans cigarette,
       sans pression et sans culpabilité.
     </p>
+
+    <!-- Choix des statistiques -->
+    <div id="privacy-choice" hidden>
+      <strong>🌷 Un petit choix concernant les statistiques</strong>
+
+      <p>
+        J'utilise Google Analytics pour comprendre combien de personnes
+        visitent cette page et améliorer Ma petite maison.
+        Ces statistiques ne seront activées qu'avec ton accord.
+      </p>
+
+      <p>
+        Tu peux refuser sans aucune conséquence sur le téléchargement.
+      </p>
+
+      <div class="privacy-buttons">
+        <button type="button" id="accept-analytics">
+          Accepter
+        </button>
+
+        <button type="button" id="reject-analytics">
+          Refuser
+        </button>
+      </div>
+    </div>
+
     <a class="download"
        href="https://github.com/pompete85/ma-petite-maison-test/releases/download/v1.0.0/Ma.petite.maison.apk">
        📥 Télécharger gratuitement
     </a>
+
     <p class="small">Application Android · Fichier APK</p>
   </section>
 
   <section class="card">
     <h2>📱 Comment installer l'application ?</h2>
+
     <ol class="steps">
       <li>Appuie sur le bouton vert « Télécharger gratuitement ».</li>
       <li>Attends la fin du téléchargement.</li>
@@ -126,54 +179,47 @@ footer{font-size:13px;color:#8b8175;margin-top:30px}
   <footer>
     Ma petite maison — Pierre après pierre ❤️
     <br>
-    <button id="change-choice" type="button">
+    <button type="button" id="change-choice">
       Modifier mon choix concernant les statistiques
     </button>
   </footer>
-</main>
 
-<section id="privacy-choice" aria-label="Choix concernant les statistiques" hidden>
-  <h2>🌷 Un petit choix concernant les statistiques</h2>
-  <p>
-    Pour améliorer Ma petite maison, j'aimerais connaître le nombre
-    de visites de cette page grâce à Google Analytics.
-    Ces statistiques ne sont activées que si tu les acceptes.
-  </p>
-  <p>
-    Tu peux refuser et télécharger l'application normalement.
-    Ton choix pourra être modifié à tout moment.
-  </p>
-  <div class="privacy-buttons">
-    <button id="accept-statistics" type="button">
-      Accepter les statistiques
-    </button>
-    <button id="reject-statistics" type="button">
-      Refuser
-    </button>
-  </div>
-</section>
+</main>
 
 <script>
 (function(){
+
   const measurementId = "G-0SYY1E58ZK";
   const storageKey = "maPetiteMaisonAnalyticsConsent";
+
   const panel = document.getElementById("privacy-choice");
+  const acceptButton = document.getElementById("accept-analytics");
+  const rejectButton = document.getElementById("reject-analytics");
+  const changeButton = document.getElementById("change-choice");
+
+  let analyticsLoaded = false;
 
   function loadAnalytics(){
-    if(window.analyticsLoaded) return;
-    window.analyticsLoaded = true;
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
-    document.head.appendChild(script);
+    if(analyticsLoaded) return;
+    analyticsLoaded = true;
 
     window.dataLayer = window.dataLayer || [];
-    function gtag(){window.dataLayer.push(arguments);}
+
+    function gtag(){
+      window.dataLayer.push(arguments);
+    }
+
     window.gtag = gtag;
 
     gtag("js", new Date());
     gtag("config", measurementId);
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src =
+      "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+
+    document.head.appendChild(script);
   }
 
   function showPanel(){
@@ -184,36 +230,41 @@ footer{font-size:13px;color:#8b8175;margin-top:30px}
     panel.hidden = true;
   }
 
-  document.getElementById("accept-statistics").addEventListener("click",function(){
-    try{
-      localStorage.setItem(storageKey,"accepted");
-    }catch(e){}
+  acceptButton.addEventListener("click", function(){
+    localStorage.setItem(storageKey, "accepted");
     hidePanel();
     loadAnalytics();
   });
 
-  document.getElementById("reject-statistics").addEventListener("click",function(){
-    try{
-      localStorage.setItem(storageKey,"rejected");
-    }catch(e){}
+  rejectButton.addEventListener("click", function(){
+    localStorage.setItem(storageKey, "rejected");
     hidePanel();
   });
 
-  document.getElementById("change-choice").addEventListener("click",function(){
+  changeButton.addEventListener("click", function(){
     showPanel();
   });
 
   let choice = null;
+
   try{
     choice = localStorage.getItem(storageKey);
-  }catch(e){}
+  }catch(error){
+    showPanel();
+    return;
+  }
 
   if(choice === "accepted"){
+    hidePanel();
     loadAnalytics();
-  }else if(choice !== "rejected"){
+  }else if(choice === "rejected"){
+    hidePanel();
+  }else{
     showPanel();
   }
+
 })();
 </script>
+
 </body>
 </html>
