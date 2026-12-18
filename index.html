@@ -4,9 +4,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="AYqQd2OvJsqGMLlIx3--_KRmWnVFJ6JKhzRmRgEdPqM" />
+<style>
+#privacy-choice{
+  background:#fffaf0;
+  border:1px solid #e8ddcc;
+  border-radius:14px;
+  padding:15px;
+  margin:20px 0;
+  text-align:left;
+}
+
+#privacy-choice p{font-size:14px;margin:5px 0 12px}
+
+.privacy-buttons{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.privacy-buttons button{
+  flex:1;
+  min-width:110px;
+  padding:11px;
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+}
+
+#accept-analytics{background:#66865d;color:white}
+#reject-analytics{background:#e8e1d7;color:#51483d}
+
+#change-choice{
+  background:none;
+  border:0;
+  color:#66865d;
+  text-decoration:underline;
+  cursor:pointer;
+  font-size:13px;
+  margin-top:10px;
+}
+</style>
 </head>
 <body>
  <main>
+<!-- Choix des statistiques -->
+<div id="privacy-choice" hidden>
+  <strong>🌷 Un petit choix concernant les statistiques</strong>
+
+  <p>
+    J'utilise Google Analytics pour comprendre combien de personnes
+    visitent le site et améliorer Ma petite maison.
+    Ces statistiques ne seront activées qu'avec ton accord.
+  </p>
+
+  <p>
+    Tu peux refuser sans aucune conséquence sur l'utilisation de l'application.
+  </p>
+
+  <div class="privacy-buttons">
+    <button type="button" id="accept-analytics">
+      Accepter
+    </button>
+
+    <button type="button" id="reject-analytics">
+      Refuser
+    </button>
+  </div>
+</div>
 <section> 
 <div class="house-area">
 <div aria-label="Progression de ta maison" class="hero"><div class="progress"><span id="progressFill"></span></div><div class="tiny" id="progressLabel"></div></div>
@@ -48,6 +114,9 @@
 <div class="card" id="rewards"><h3>🎁 Mes récompenses dans la vraie vie</h3><p class="muted">Choisis ce que tu aimerais t’offrir avec tes économies (un resto, un coiffeur, un artisan pour réparer quelque chose…). La barre avance au fil de tes économies.</p><label for="rwName">Ma récompense</label><input id="rwName" maxlength="40" placeholder="Ex. : un massage" type="text"><label for="rwPrice">Son prix (€)</label><input id="rwPrice" min="1" placeholder="Ex. : 50" step="1" type="number"><button class="widebtn" id="rwAdd" type="button">Ajouter ma récompense</button><div id="rwList"></div></div>
 </div>
 </section>
+<button type="button" id="change-choice">
+  Modifier mon choix concernant les statistiques
+</button>
 </main>
 <div aria-labelledby="sosTitle" aria-modal="true" hidden id="sosOv" role="dialog"><div class="sos-box"><h2 id="sosTitle">🌬️ Cette envie va passer</h2><div class="sos-orb"><span id="sosBreath">Inspire…</span></div><p class="sos-time" id="sosTime">10:00</p><p aria-live="polite" class="sos-msg" id="sosMsg"></p><div class="sos-actions"><button class="envie" id="sosDone" type="button">🌿 J’ai traversé l’envie</button><button class="ghost" id="sosSmoked" type="button">🚬 J’ai fumé</button><button class="ghost" id="sosClose" type="button">Fermer</button></div><p class="sos-msg">Une envie peut monter puis redescendre. Tu n’as pas besoin de décider pour toute ta vie : occupe-toi des prochaines minutes.</p><p class="sos-msg" id="sosEncouragement">Tu avances à ton rythme. Chaque envie traversée est déjà une victoire.</p><div class="sos-actions"><button class="ghost" id="sosEncourage" type="button">💬 Une phrase pour m’encourager</button></div><p class="tiny">Respire lentement, bois un verre d’eau ou change de pièce quelques minutes.</p><p class="tiny">Besoin d’en parler ? Tabac Info Service : <a href="tel:3989">39 89</a></p></div></div>
 <div aria-live="polite" id="toast" role="status"></div>
@@ -61,6 +130,87 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./service-worker.js").catch((error) => console.warn("Mode hors connexion indisponible :", error));
   });
 }
+</script>
+<script>
+(function(){
+
+  const measurementId = "G-0SYY1E58ZK";
+  const storageKey = "maPetiteMaisonAnalyticsConsent";
+
+  const panel = document.getElementById("privacy-choice");
+  const acceptButton = document.getElementById("accept-analytics");
+  const rejectButton = document.getElementById("reject-analytics");
+  const changeButton = document.getElementById("change-choice");
+
+  let analyticsLoaded = false;
+
+  function loadAnalytics(){
+
+    if(analyticsLoaded) return;
+
+    analyticsLoaded = true;
+
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag(){
+      window.dataLayer.push(arguments);
+    }
+
+    window.gtag = gtag;
+
+    gtag("js", new Date());
+    gtag("config", measurementId);
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src =
+      "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+
+    document.head.appendChild(script);
+  }
+
+  function showPanel(){
+    panel.hidden = false;
+  }
+
+  function hidePanel(){
+    panel.hidden = true;
+  }
+
+  acceptButton.addEventListener("click", function(){
+    localStorage.setItem(storageKey, "accepted");
+    hidePanel();
+    loadAnalytics();
+  });
+
+  rejectButton.addEventListener("click", function(){
+    localStorage.setItem(storageKey, "rejected");
+    hidePanel();
+  });
+
+  changeButton.addEventListener("click", function(){
+    showPanel();
+  });
+
+  let choice = null;
+
+  try{
+    choice = localStorage.getItem(storageKey);
+  }catch(error){
+    showPanel();
+    return;
+  }
+
+  if(choice === "accepted"){
+    hidePanel();
+    loadAnalytics();
+  }else if(choice === "rejected"){
+    hidePanel();
+  }else{
+    showPanel();
+  }
+
+})();
 </script>
 </body>
 </html>
