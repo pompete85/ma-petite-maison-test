@@ -31,7 +31,7 @@ function eff(o){ // position réelle (un objet posé sur un meuble suit son meub
 }
 function clampPos(o){ // LA seule règle : tout reste dans la pièce, rien n'est coupé
   const S=SC[o.s],I=IT[o.e];
-  o.k=clamp(o.k||1,.6,I.plat?2.4:I.g==='terrasse'?2:1.5);
+  o.k=clamp(o.k||1,.6,I.plat?6:I.g==='terrasse'?5:4);
   for(let i=0;i<30;i++){
     const d=dims(o);
     const top=I.t==='wall'?S.wallTop:S.top;
