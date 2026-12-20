@@ -88,7 +88,7 @@ function renderAll(){
   for(let h=0;h<=nh;h++){
     const waking=h>=WAKE_FROM&&h<WAKE_TO;if(!waking&&!D.cig[h]&&!D.cr[h])continue;
     const frac=h===nh?new Date(now).getMinutes()/60:1,av=waking?Math.max(0,state.perDay/WAKE_H*frac-D.cig[h]):0;
-    rows.push('<div class="hrow"><span><b>'+h+' h – '+(h+1)+' h</b></span><span>'+(D.cig[h]?'🚬 '+D.cig[h]+' cigarette'+plural(D.cig[h],'','s'):'✅ sans fumer')+(D.cr[h]?' · 🌿 '+D.cr[h]:'')+'</span><span>+'+fr1(av)+' évitée'+plural(av,'','s')+'</span><span>+'+money(av/Math.max(1,state.perDay)*state.price)+' €</span></div>');
+    rows.push('<div class="hrow"><span><b>'+h+' h – '+(h+1)+' h</b></span><span>'+(D.cig[h]?'🚬 '+D.cig[h]+' cigarette'+plural(D.cig[h],'','s'):'✅ sans fumer')+(D.cr[h]?' · 🌿 '+D.cr[h]:'')+'</span><span>+'+fr1(av)+' évitée'+plural(av,'','s')+'</span><span>+'+money(av/pp()*state.price)+' €</span></div>');
   }
   $('hourRows').innerHTML=rows.length?rows.join(''):'<p class="tiny">Le détail apparaîtra au fil des heures.</p>';
   const all=state.events.filter(e=>e.k==='cig').sort((a,b)=>a.t-b.t),ev=evOn(day);
@@ -100,7 +100,7 @@ function renderAll(){
   $('cCig').textContent=cnt(day,'cig');$('cCrav').textContent=cnt(day,'envie');$('cCigSub').textContent='ta moyenne d’avant : '+state.perDay+' par jour';
   $('btnUndo').disabled=!state.events.length;
 }
-function tickLive(){
+function pp(){return Math.max(1,Math.min(100,Math.round(+state.perPack)||state.perDay||20))}/* cigarettes par paquet (repli : ancien calcul) */function tickLive(){
   const now=Date.now(),day=today(),lc=lastCig(),el=now-lc.t;
   $('cSince').textContent=dur(el,true);$('sinceHdr').textContent=shortDur(el);
   let sub;
@@ -110,9 +110,9 @@ function tickLive(){
   $('cSinceSub').textContent=sub;
   const pd=Math.max(1,state.perDay),av=avoidedOn(day,now),ex=expectedBy(day,now),v=validated(day);
   $('cAvoid').textContent=fr1(av);$('cAvoidSub').textContent=v?'bilan du jour validé ✅':'sur '+fr1(ex)+' « habituelles » à cette heure';
-  $('cMoney').textContent=money(av/pd*state.price)+' €';$('cMoneySub').textContent=v?'déjà ajouté à tes économies':'ajouté à ton bilan du soir';
+  $('cMoney').textContent=money(av/pp()*state.price)+' €';$('cMoneySub').textContent=v?'déjà ajouté à tes économies':'ajouté à ton bilan du soir';
   $('cStreak').textContent=streak()+' j';
-  const ta=totalAvoided(now);$('cTotal').textContent=Math.round(ta);$('cTotalSub').textContent='cigarettes évitées · '+money(ta/pd*state.price)+' € de côté';
+  const ta=totalAvoided(now);$('cTotal').textContent=Math.round(ta);$('cTotalSub').textContent='cigarettes évitées · '+money(ta/pp()*state.price)+' € de côté';
   $('eveNudge').hidden=!(new Date(now).getHours()>=19&&!v);
   const k=day+'|'+new Date(now).getHours()+'|'+state.events.length+'|'+v;if(k!==rk){rk=k;renderAll()}
   if(!document.hidden&&Math.floor(now/5000)!==tickLive.last){tickLive.last=Math.floor(now/5000);refreshHeader();goal();}
@@ -149,7 +149,7 @@ document.querySelectorAll('[data-stp]').forEach(b=>b.addEventListener('click',()
 ['smoked','cravings'].forEach(id=>$(id).addEventListener('input',preview));
 function preview(){
   const n=Math.max(0,parseInt($('smoked').value)||0),pd=state.perDay,av=Math.max(0,pd-n);
-  $('evePreview').innerHTML='<span>🚭 <b>'+av+'</b> évitée'+plural(av,'','s')+' sur '+pd+'</span><span>🪙 <b>+'+money(av/pd*state.price)+' €</b></span>'+(n===0?'<span>🪨 <b>+1 jour</b> vers la prochaine pierre</span>':'');
+  $('evePreview').innerHTML='<span>🚭 <b>'+av+'</b> évitée'+plural(av,'','s')+' sur '+pd+'</span><span>🪙 <b>+'+money(av/pp()*state.price)+' €</b></span>'+(n===0?'<span>🪨 <b>+1 jour</b> vers la prochaine pierre</span>':'');
 }
 function syncBilan(force){
   const day=$('logDate').value||today(),d=state.daily[day],evc=cnt(day,'cig'),evk=cnt(day,'envie'),has=evOn(day).length>0;
@@ -174,7 +174,7 @@ $('saveLog').addEventListener('click',()=>{
   const n=Math.max(0,parseInt($('smoked').value)||0),pd=state.perDay,before=state.gone.length,cr=Math.max(0,parseInt($('cravings').value)||0);
   state.smoked=n;state.cravings=cr;state.trigger=$('trigger').value.trim();state.log[day]=n;
   state.daily[day]={smoked:n,cravings:cr,trigger:state.trigger,validatedAt:Date.now()};
-  const av=Math.max(0,pd-n),gain=money(av/pd*state.price);
+  const av=Math.max(0,pd-n),gain=money(av/pp()*state.price);
   update();
   const back=Math.max(0,before-state.gone.length),canRemove=Math.max(0,P.credit()-state.gone.length),r=bilanText(n,pd,av,gain,back,canRemove),st=streak(),has=evOn(day).length>0;
   $('recap').hidden=false;
@@ -233,7 +233,7 @@ $('goSuivi').addEventListener('click',()=>$('suivi').scrollIntoView({behavior:'s
 function openSetup(){
   const old=document.querySelector('.v30-overlay');if(old)old.remove();
   const o=document.createElement('div');o.className='v30-overlay';
-  o.innerHTML='<div class="v30-sheet"><h2>Mon départ</h2><p>Tu peux modifier ça à tout moment.</p><label>Cigarettes par jour</label><input id="sPer" type="number" min="1" max="200" value="'+state.perDay+'"><label>Prix d’un paquet</label><input id="sPrice" type="number" step="0.1" min="0" max="100" value="'+state.price+'"><label>Date de la dernière cigarette</label><input id="sStart" type="date" value="'+state.start+'" max="'+today()+'"><div class="btnrow" style="margin-top:18px"><button type="button" class="v30-btn" id="sOk" style="flex:1">C’est parti</button><button type="button" class="v30-btn ghost2" id="sNo">Plus tard</button></div><div class="btnrow" style="margin-top:12px"><button type="button" class="v30-btn ghost2" id="sBk" style="flex:1">Sauvegarder mes données</button><button type="button" class="v30-btn ghost2" id="sRs" style="flex:1">Restaurer</button><button type="button" class="v30-btn ghost2" id="sIm" style="flex:1">Importer un fichier</button></div><input type="file" id="sFile" accept=".json,application/json" hidden></div>';
+  o.innerHTML='<div class="v30-sheet"><h2>Mon départ</h2><p>Tu peux modifier ça à tout moment.</p><label>Cigarettes par jour</label><input id="sPer" type="number" min="1" max="200" value="'+state.perDay+'"><label>Prix d’un paquet</label><input id="sPrice" type="number" step="0.1" min="0" max="100" value="'+state.price+'"><label>Cigarettes par paquet</label><input id="sPack" type="number" min="1" max="100" step="1" value="'+pp()+'"><p class="tiny muted">Pour le tabac à rouler, indique environ combien de cigarettes tu fais avec un paquet.</p><label>Date de la dernière cigarette</label><input id="sStart" type="date" value="'+state.start+'" max="'+today()+'"><div class="btnrow" style="margin-top:18px"><button type="button" class="v30-btn" id="sOk" style="flex:1">C’est parti</button><button type="button" class="v30-btn ghost2" id="sNo">Plus tard</button></div><div class="btnrow" style="margin-top:12px"><button type="button" class="v30-btn ghost2" id="sBk" style="flex:1">Sauvegarder mes données</button><button type="button" class="v30-btn ghost2" id="sRs" style="flex:1">Restaurer</button><button type="button" class="v30-btn ghost2" id="sIm" style="flex:1">Importer un fichier</button></div><input type="file" id="sFile" accept=".json,application/json" hidden></div>';
   document.body.appendChild(o);
   o.addEventListener('click',e=>{if(e.target===o)o.remove()});
   o.querySelector('#sNo').onclick=()=>o.remove();
@@ -246,7 +246,7 @@ function openSetup(){
     if(!start||isNaN(Date.parse(start))||start>today()){toast('Choisis une date de départ valide, aujourd’hui ou avant.');return}
     state.start=start;
     for(let d=P.dn(state.start),t=P.dn(today());d<t;d++){const k=P.dayKey(d);if(state.log[k]===undefined)state.log[k]=0}
-    state.perDay=per;state.price=price;
+    state.perDay=per;state.perPack=Math.max(1,Math.min(100,Math.round(+o.querySelector('#sPack').value)||pp()));state.price=price;
     update();rk='';tickLive();syncBilan(true);renderHistory();
     toast('Départ enregistré : jour '+P.dayNo()+', économies déjà gagnées '+money(P.earned())+' € (les jours déjà passés sont comptés sans tabac). Pierres disponibles : '+P.credit()+'.');
     o.remove();
