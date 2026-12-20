@@ -16,9 +16,9 @@ P.money=n=>Number(n||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumF
 let tt=0;P.toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),4200)};
 
 /* ---------- état ---------- */
-const DEFAULT=()=>({format:'V6',items:[],gone:[],start:'',perDay:20,price:12,log:{},daily:{},events:[],rewards:[],smoked:0,cravings:0,trigger:'',lastLog:'',scene:'dehors',kit:false,sosRecent:[],r19:'',r21:''});
+const DEFAULT=()=>({format:'V6',items:[],gone:[],start:'',perDay:20,perPack:20,price:12,log:{},daily:{},events:[],rewards:[],smoked:0,cravings:0,trigger:'',lastLog:'',scene:'dehors',kit:false,sosRecent:[],r19:'',r21:''});
 const state=P.state=DEFAULT();
-const KEEP=['start','perDay','price','log','daily','events','gone','rewards','smoked','cravings','trigger','lastLog','scene','kit','sosRecent','r19','r21'];
+const KEEP=['start','perDay','perPack','price','log','daily','events','gone','rewards','smoked','cravings','trigger','lastLog','scene','kit','sosRecent','r19','r21'];
 
 function validSaveData(d){
   return !!d&&typeof d==='object'&&!Array.isArray(d)
@@ -36,7 +36,7 @@ P.parseSave=parse;
 function normalize(d){ // d peut venir de la V6, de la V88 ou de la V27 (même fond, formats de meubles différents)
   const s=DEFAULT();
   KEEP.forEach(k=>{if(d[k]!==undefined)s[k]=d[k]});
-  s.perDay=Math.max(1,Math.min(200,Math.round(+s.perDay)||20));
+  s.perDay=Math.max(1,Math.min(200,Math.round(+s.perDay)||20));s.perPack=(d.perPack!==undefined&&Number.isFinite(+d.perPack)&&+d.perPack>0)?Math.max(1,Math.min(100,Math.round(+d.perPack))):Math.max(1,Math.min(100,s.perDay));/* ancien format sans perPack : paquet = cigarettes par jour, économies inchangées */
   s.price=Math.max(0,Math.min(100,+s.price||12));
   s.gone=[...new Set((Array.isArray(s.gone)?s.gone:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<6))];
   s.events=(Array.isArray(s.events)?s.events:[]).filter(e=>e&&Number.isFinite(+e.t)&&(e.k==='cig'||e.k==='envie')).map(e=>({t:+e.t,k:e.k,id:String(e.id||Math.random().toString(36).slice(2,9))}));
@@ -132,7 +132,7 @@ P.priceOf=id=>{const I=P.IT[id];return I?(I.kit?0:I.c):0};
 P.cntCigOn=day=>state.events.filter(e=>{if(e.k!=='cig')return false;const d=new Date(e.t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())===day}).length;
 P.dayNo=()=>Math.max(1,P.dn(P.today())-P.dn(state.start)+1);
 P.earned=()=>{
-  let t=0;const n=P.dn(P.today()),div=Math.max(1,state.perDay||20);
+  let t=0;const n=P.dn(P.today()),div=Math.max(1,Math.min(100,Math.round(+state.perPack)||state.perDay||20));
   for(let d=P.dn(state.start);d<=n;d++){
     const k=P.dayKey(d),L=state.log[k];
     if(L!==undefined)t+=Math.max(0,state.perDay-L)/div*state.price;
