@@ -139,3 +139,5 @@ details{background:#fff;border:1px solid #e3d8c3;border-radius:12px;padding:8px 
   .places{position:static}
   .stagewrap .scene{flex:none;width:min(100%,calc((100vh - 32px)*1.25));width:min(100%,calc((100dvh - 32px)*1.25));margin-inline:auto}
 }
+@media (orientation:landscape) and (max-height:500px){#maison,#boutique,#suivi,#compteur,#economies{scroll-margin-top:8px}}
+
