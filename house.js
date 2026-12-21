@@ -7,7 +7,7 @@ const P=window.PPP,$=P.$,state=P.state,IT=P.IT,SC=P.SC,save=()=>P.save(),toast=m
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const uid=()=>Math.random().toString(36).slice(2,9);
 let cur='dehors', sel=null, group='maison', drag=null;
-const world=$('world'), sceneEl=$('scene'), tools=$('tools');
+const world=$('world'), sceneEl=$('scene'), tools=$('tools'); /* ↩ Revenir en arrière : historique en mémoire de session (20 dernières modifications de meuble : déplacement, taille, retournement). Non sauvegardé : il repart à zéro à la fermeture. */ const undoBtn=$('undoBtn'),undoHist=[]; function refreshUndo(){if(undoBtn)undoBtn.disabled=!undoHist.length} function snapUndo(o){return[o,...state.items.filter(q=>q.on===o.id)].map(q=>({id:q.id,s:q.s,x:q.x,y:q.y,k:q.k,f:q.f,on:q.on||null,dx:q.dx||0,dy:q.dy||0}))} function pushUndo(o,snap){undoHist.push(snap||snapUndo(o));if(undoHist.length>20)undoHist.shift();refreshUndo()} function undoLast(){const snap=undoHist.pop();refreshUndo();if(!snap)return;let main=null;for(const p of snap){const o=byId(p.id);if(!o)continue;if(!main)main=o;o.s=p.s;o.k=p.k;o.f=p.f;if(p.on&&byId(p.on)){o.on=p.on;o.dx=p.dx;o.dy=p.dy}else{o.on=null;o.x=p.x;o.y=p.y}}if(main){sel=main.id;if(main.s!==cur)go(main.s);else drawAll()}save()} if(undoBtn)undoBtn.addEventListener('click',undoLast);refreshUndo();
 
 /* ---------- géométrie ---------- */
 const byId=id=>state.items.find(o=>o.id===id);
@@ -195,7 +195,7 @@ $('shopAff').addEventListener('change',e=>{affordable=e.target.checked;renderSho
 tools.addEventListener('pointerdown',e=>e.stopPropagation());
 tools.addEventListener('click',e=>{
   const b=e.target.closest('button');const o=sel&&byId(sel);if(!b||!o)return;
-  if(b.dataset.k==='x')return remove(o.id);
+  if(b.dataset.k==='x')return remove(o.id);pushUndo(o);
   if(b.dataset.k==='f')o.f=o.f?0:1;
   if(b.dataset.k==='+')o.k=(o.k||1)*1.12;
   if(b.dataset.k==='-')o.k=(o.k||1)/1.12;
@@ -223,7 +223,7 @@ world.addEventListener('pointerdown',e=>{
   if(!n){sel=null;select(null);return}
   const o=byId(n.dataset.id);if(!o)return;
   select(o.id);const p=eff(o),r=world.getBoundingClientRect();
-  drag={o,n,sx:e.clientX,sy:e.clientY,ox:p.x,oy:p.y,r,moved:false,id:e.pointerId};
+  drag={o,n,sx:e.clientX,sy:e.clientY,ox:p.x,oy:p.y,r,moved:false,id:e.pointerId,snap:snapUndo(o)};
   try{n.setPointerCapture(e.pointerId)}catch(_){}
   e.preventDefault();
 });
@@ -235,7 +235,7 @@ window.addEventListener('pointermove',e=>{
 });
 function endDrag(e){
   if(!drag||(e&&e.pointerId!==drag.id))return;
-  const{o,n,moved}=drag;n.classList.remove('dragging');drag=null;
+  const{o,n,moved,snap}=drag;n.classList.remove('dragging');drag=null;if(moved)pushUndo(o,snap);
   if(moved){resolvePerch(o);clampPos(o);keepRiders(o);refresh();save()}
 }
 window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
