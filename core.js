@@ -16,9 +16,9 @@ P.money=n=>Number(n||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumF
 let tt=0;P.toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),4200)};
 
 /* ---------- état ---------- */
-const DEFAULT=()=>({format:'V6',items:[],gone:[],start:'',perDay:20,perPack:20,price:12,log:{},daily:{},events:[],rewards:[],smoked:0,cravings:0,trigger:'',lastLog:'',scene:'dehors',kit:false,sosRecent:[],r19:'',r21:''});
+const DEFAULT=()=>({format:'V6',items:[],gone:[],start:'',perDay:20,perPack:20,price:12,log:{},daily:{},events:[],rewards:[],smoked:0,cravings:0,trigger:'',lastLog:'',scene:'dehors',kit:false,kits:{noel:false,nouvelan:false},sosRecent:[],r19:'',r21:''});
 const state=P.state=DEFAULT();
-const KEEP=['start','perDay','perPack','price','log','daily','events','gone','rewards','smoked','cravings','trigger','lastLog','scene','kit','sosRecent','r19','r21'];
+const KEEP=['start','perDay','perPack','price','log','daily','events','gone','rewards','smoked','cravings','trigger','lastLog','scene','kit','kits','sosRecent','r19','r21'];
 
 function validSaveData(d){
   return !!d&&typeof d==='object'&&!Array.isArray(d)
@@ -42,7 +42,7 @@ function normalize(d){ // d peut venir de la V6, de la V88 ou de la V27 (même f
   s.events=(Array.isArray(s.events)?s.events:[]).filter(e=>e&&Number.isFinite(+e.t)&&(e.k==='cig'||e.k==='envie')).map(e=>({t:+e.t,k:e.k,id:String(e.id||Math.random().toString(36).slice(2,9))}));
   s.rewards=(Array.isArray(s.rewards)?s.rewards:[]).filter(r=>r&&typeof r.n==='string'&&Number.isFinite(+r.c)).map(r=>({n:r.n.slice(0,40),c:Math.round(+r.c),done:!!r.done}));
   if(!s.log||typeof s.log!=='object')s.log={};if(!s.daily||typeof s.daily!=='object')s.daily={};
-  s.kit=!!s.kit;s.sosRecent=Array.isArray(s.sosRecent)?s.sosRecent.filter(Number.isInteger):[];
+  s.kit=!!s.kit;s.kits={noel:!!(d.kits&&d.kits.noel)||!!d.kit,nouvelan:!!(d.kits&&d.kits.nouvelan)};s.kit=s.kits.noel;s.sosRecent=Array.isArray(s.sosRecent)?s.sosRecent.filter(Number.isInteger):[];
   const items=Array.isArray(d.items)?d.items.filter(o=>o&&typeof o.e==='string'):[];
   if(d.format==='V6'){s.items=items;if(Array.isArray(d.oldItems)&&d.oldItems.length)s.oldItems=d.oldItems}
   else s.oldItems=items;   // anciennes versions : conversion faite par la maison
