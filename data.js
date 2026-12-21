@@ -951,7 +951,7 @@ window.ITEMS=[
 "mw": 40,
 "mh": 73,
 "mb": "AAAIAAAAABwAAAAAPAAAAAAcAAAAABgAAAAAPgAAAAB+AAAAAL8AAAAA/wAAAAD/AAAAAP/AAAAD/8AAAAH/gAAAB//gAAAD/+AAAAv/8AAAD//wAAAP//AAAB//+AAAH//wAAA///gAAD///gAAH//+AAA///wAAD///AAA////AAD///4AAH///gABf///gAH////AAf///4AA////AAD///+AAf///8AA////wAf///+AB/////AD////8AP////gB////+AP////wAf////4D/////Af////8B/////wD/////g/////+B/////8D/////w/////+D/////+H/////7f/////P/////8f/////9//////3//////f/////z//////3//////H/////wf/////Bp////AAH//4cAAR//gAAAD/+AAAAP/wAAAA//AAAAB/8AAAAH/wAAAAf/AAAAB/8AAAAD/gAA=",
-"kit": 1
+"kit": "noel"
 },
 {
 "id": "noelCadeaux",
@@ -967,7 +967,7 @@ window.ITEMS=[
 "mw": 40,
 "mh": 54,
 "mb": "AAwcAAAAHjwAAAAbf8AAAB//wAAAf/+AAAD//8AAAP//wAAD///AAAP//8AAAX//wAAAf//AAAB//8AAAH//wAAAP//wAAD///AAA///8AAD///wAAP///AAD///8AAf///wAB////AAH////gAf////wD/////gb////mBv///+wD/////AP////wA/////nm//////z////mfP///+As/////g7/////Dv///4MM////+wP////7A/////sD////+4P////4h/////gH////+Af////4B/////gH////+AP////4A/////gD////+AP////4A/////AD////4AP////AA////4AAP///AA",
-"kit": 1
+"kit": "noel"
 },
 {
 "id": "noelBonhomme",
@@ -983,7 +983,7 @@ window.ITEMS=[
 "mw": 40,
 "mh": 48,
 "mb": "AAAfwAAAAH/gAAAB//gAAAP//AAAB//8AAAH//4AAA///gAAD///AAAf//vAAB//+8AAP//7wAA///+AAD///AAAH//8AAAf//gAAB//+AAQH//4CBgf//gI2B///Bt4P//8Hnw///w4bn///v4D////wAH///+AAP///wAB////AAH///+AAf///wAD////gAf////AA////8AB////gAH///+AAf///4AD////wAP////AA////8AD////wAf////AA////8AD////wAP////AAf///8AB////gAD///+AAH///wAAP//8AAAP//AA",
-"kit": 1
+"kit": "noel"
 },
 {
 "id": "noelTraineau",
@@ -999,7 +999,7 @@ window.ITEMS=[
 "mw": 40,
 "mh": 53,
 "mb": "AADwAAAAA/AAAAAH8AAAAA/+AAAAD/4AAAAP/4AAAAH/wAAAAf7gAAAD/+4AAB//zgAA3//+AAD///8AAP//+4AA////wAD///+AAP///wAA////gAD///8AAP///4AB////8A/////wD/////AH////4Af////v9//////7///////////+P/////w/////+B/////4H/////gf////+A/////4D/////gP////+A/////4D/////gP////+A/////wD/////AP////8A/////wP////+47////zjn///+OeP+B+457////7nv////uO////94/+AAf3j/wAA/8H+AAB/wPgAAB+A==",
-"kit": 1
+"kit": "noel"
 },
 {
 "id": "noelCalendrier",
@@ -1015,7 +1015,7 @@ window.ITEMS=[
 "mw": 40,
 "mh": 49,
 "mb": "AB//+AAAf//+AP///////////////////3/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+//////////////////////////8=",
-"kit": 1
+"kit": "noel"
 },
 {
 "id": "noelGuirlandeLum",
@@ -1031,7 +1031,7 @@ window.ITEMS=[
 "mw": 40,
 "mh": 15,
 "mb": "gAAAAAGAAAAAAcAAAAADYAAAAAJgAAAABnAAAAAODAAAADAeAAAAeB8AAAD4B8AAA+AB8AAHgAB8AD4AAG///gAACf+QAAAB/4AA",
-"kit": 1
+"kit": "noel"
 },
 {
 "id": "noelLanterne",
@@ -1047,7 +1047,7 @@ window.ITEMS=[
 "mw": 40,
 "mh": 54,
 "mb": "AAAYAAAAABgAAAAA/gAAAAP/gAAADwHgAAAMAGAAABgAMAAAGAAwAAAYADAAABgAMAAAGP8wAAAf//AAAP//8AAB+/+wAAH//+AAD///zAA////eAD////5AH/////gH/////A/////4P/////h/////4P/////g//////z//////g//////D/////8f/////x//////Hv////8O/////wD////wAP////gA/////AD////8AP////4A////fgD////+AP///74A////3gD////sAP///8AA////4AD////AAP///4AA///+AAD///4AAP///gAA///+AAD///4AAf///wAB////AAH///8A",
-"kit": 1
+"kit": "noel"
 },
 {
 "id": "noelOurs",
@@ -1063,10 +1063,8 @@ window.ITEMS=[
 "mw": 40,
 "mh": 56,
 "mb": "AHx+AAAA///fAAH///+AA////8AD////wAP////AAf///8AB////gAD///+AAP///wAA///+AAD///4AAP///gAAf//+AAB///4AAH///AAAf//8AAB///wAAH///gAA///+AAH///+AB////8AP////4B/////wH/////h/////+P/////+//////9//////3/////+P/////wf////+B/////4P/////gf////+B/////4H/////gf////+B/////4P/////A/////8D/////8P/////4//////3//////f/////9//////z//////P/////8//////x/////+D/////wH//x//AH/+B/4AD/wD/AAD+ABgA==",
-"kit": 1
-}
-];
-window.SCENES=[
+"kit": "noel"
+},{"id":"nouvelAnHorlogeMinuit","n":"Horloge de minuit","c":0,"g":"nouvelan","cm":55,"by":"w","t":"wall","surf":0,"iw":295,"ih":520,"mw":40,"mh":71,"mb":"AAEAAAAAAAwAAAAADggAADA/CAAAeD8AAAB4/8MAADn/4wAAAf/gwAAD//HgAgf/+OAHD//44Acn//gAAj///wAAP///AAB///+YCP///8AJ////4AH////gA/////Yn////8Af////4D/////wf/////B/////+P/////4//////z//////f/////9//////3///////////////////////////////////////////////////////////////////////////////3//////f/////9//////3//////P/////8//////j/////+P/////w//////H/////5f/////EP////8wf////gA////8Ab////iDn///+MOf///x4A////PwB///4+AD//+B4Bn//wPgGH/+AyA8P/wAADwf+BAAGAfwOAAAh+A4AACBgDgAAAACAAAAAAAAAAAIAAAA==","kit":"nouvelan"},{"id":"nouvelAnGuirlandeEtoiles","n":"Guirlande d'étoiles dorées","c":0,"g":"nouvelan","cm":150,"by":"w","t":"wall","surf":0,"iw":520,"ih":190,"mw":40,"mh":15,"mb":"gAAAAAEQAAAABTgAAAAILwAAADQz4AAN7DqQADGONs4AyB4Mg9ueOAc0ORBYA3SjXGAAYdZNgAA9kyGAADg/gQAAADgAAAAAOAAA","kit":"nouvelan"},{"id":"nouvelAnFeuArtifice","n":"Feu d'artifice doux","c":0,"g":"nouvelan","cm":100,"by":"w","t":"wall","surf":0,"iw":249,"ih":520,"mw":40,"mh":84,"mb":"AAAgYAAABiBgAAEAMMMAA4IUywADgxWAAAOQV+zAABgf7cwACY/zDAABv9YADhCL5AAO2M/uAADsT/gUADZn8PQeGubxgCfs7usNAPfi7rwQP/7M8H8z/9nCY9v9278AYf+34Afa/72AA///+38Pvf////////+A4H9//nxB///9/wH///vAD///9rA/////mnZ////wwf9///zHl///xwz////jGf////kzv///mCT///zGDPf//mIf///+sBO3//+RN+f//8EmT///jC4f//8kDL///6QJs2/lgAEST/aAMTbf9sAzNt92xBA23DbOAibcEE4DJMwQDgBAXPsgBNhNkyAH0k2APAPgabR4HcNJgeAH8wkn+A/wewP4E/ErJ/AH2Qtj4AHtCmPwAzEKA1gDEYpiAAMRmkYYAAiaBAAACJiMAAIMyIgAAATIgAAAREWBgAD0RYGAAPJFgAAA4kEAAADiQQAAAAIJBAAAARsMAAABCwwAABiIAAAAGIgAAAAACAAAAAAAGAAAAAAAAAAAAAAAAAAAgAAAAQgAAAABCAAA","kit":"nouvelan"},{"id":"nouvelAnTableFete","n":"Petite table de fête","c":0,"g":"nouvelan","cm":95,"by":"w","t":"floor","surf":0,"iw":482,"ih":520,"mw":40,"mh":43,"mb":"AAAAGAAAAAAYAAACAZgAAAMBmAAAB5HYAADP+dsAAM/53wAAf///AAB////AAP///8AD////4A/////wD/////gf////+B/////8P/////w//////D/////8P/////4//////n/////+f/////5////////////////////////////////+P/////4//////B/////4B/////gH////8AP///8AAP///wAAzv8PAAGAfgMAA4BgAcADAGABwAAAYACAAABgAAAAAOAAAAAAwAAAAADAAAA=","kit":"nouvelan"},{"id":"nouvelAnChatNoeud","n":"Chat de la Saint-Sylvestre","c":0,"g":"nouvelan","cm":55,"by":"h","t":"floor","surf":0,"iw":292,"ih":520,"mw":40,"mh":71,"mb":"AAACAAAAAAAAAAAAADAAAAAQcAAADAD4AAAMAfgAAAED+AACAA/8YABAf/xgAfP//GAB///8AAH///4AAf///xAB////gAD///+AAP///8AA////wAD////AAP///8AA////wAD////ADP///8Ac////wAz////AAH///8AA////wAB////AAH///4wEP///zAQ////AAD///+AAf///4AB////gAP///+AA////8AX////wAf////AD////8AP////yB/////AP////8A/////gD////+Af////4B/////gH////+A/////4D/////gf////+R/////5H/////wf/////B/////8H/////0f/////B/////4H/////wf/////h//////H/////+f/////8/////////////////////////////////P/////8f/////gP////8AP////AAA/+AAA==","kit":"nouvelan"},{"id":"nouvelAnBoulesArgentees","n":"Boules dorées et argentées","c":0,"g":"nouvelan","cm":45,"by":"w","t":"small","surf":0,"iw":384,"ih":520,"mw":40,"mh":54,"mb":"AAAeAAAABj8AAAAGf4AAAcZ/gAAD8P+AAAf4/yAAB/3/IAAH//4DAAf/+AMAB//wgAAD//h/AAf///+AD///+8Af///94B////zgP////vA/////kD/////AP////+A/////8H/////4f/////g//////D/////8P/////wf/////B/////8H/////wf/////D/////8P/////x//////H/////4f/////D/////8H/////8//////z/////4P/////4f////7h/////MB/////AB/////AE////8AR////4Af///TgD///6GAf///J4D///8fgPD//z8A4P//fgDgH/D8AMAaAGAAAAAAYA","kit":"nouvelan"},{"id":"nouvelAnBougiesDorees","n":"Bougies dorées","c":0,"g":"nouvelan","cm":40,"by":"h","t":"small","surf":0,"iw":286,"ih":520,"mw":40,"mh":73,"mb":"AAAABgAAAAAOAAAAAA4AAAAAH8AAADAfwAAAMB/AAAAAH8AAAAAfwAAIAA/AABwAH4AAPgAGAAB/DA+AAH+eH4AAf54fgAB/nh+AAH/eH4ACf4AfgAB/gB+AAD8BH4AAHxAfgAA/AB+QAP/hH5gB/+OfmAH/45+YAf/gH4AB/+AfgAH/4B+AAf/vH4AB//+fgA3//5+AAf//34AB////gAH//9+AAf//35AB///fmAn//9+YAf//34AB//+fgAH//9+ADf///5Af////gB////+AH////5Af////mCf///+YN////4B/////4H/////gf////+AH////wD////Mf////8B////wH/////sf////w//////G/////8f////Y//////z/////8P/////7//////v/////+P/////4D/////h/////4H/////ABf//84AF7/v0QAAfGfDAADgY8AAAOIAAAAAAAAAA=","kit":"nouvelan"},{"id":"nouvelAnCarteVoeux","n":"Carte de vœux","c":0,"g":"nouvelan","cm":45,"by":"w","t":"small","surf":0,"iw":313,"ih":520,"mw":40,"mh":66,"mb":"AACAAAAAABgAAAAACAAAAAwAAAABBAEMAAMAAB4AB8EADgAHwRwOAAOAPgAAB8h/AAABAP+AYAAB/8BgACP/4kgYB//wABAP//gEA////8QD////4Af////wT/////gP////+A/////6D/////cP////+g/////4b/////pP////+h/////8P/////w//////n//////f/////9//////3//////f/////9/////////////f/////9/////////////f/////9//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////3/////8","kit":"nouvelan"}];window.SCENES=[
 {
 "id": "dehors",
 "label": "Devant la maison",
@@ -1174,7 +1172,7 @@ window.CONFIG={
  donateUrl:"https://www.paypal.com/donate/?business=CL3A8GP9U3PNU&no_recurring=0&item_name=Si+cette+petite+maison+vous+pla%C3%AEt%2C+vous+pouvez+m%27aider+%C3%A0+la+faire+grandir+gr%C3%A2ce+%C3%A0+un+petit+don.+Merci+du+fond+du+c%C5%93ur+&currency_code=EUR",
  kitButtonId:"VCTHSPEUZEQ92",   // bouton « Acheter » PayPal du kit de Noël
  kitUrl:"",
- kitPrice:2.99,
+ kitPrice:2.99,kit2ButtonId:"M92VBYRVTJFC6",kit2Price:2.99,kit2Codes:["267kx6lzezh"],
  kitCodes:["i2ulr6516e", "1s1k6vydb8l", "w0j9zfg7co", "81niq7hjym", "snmz3qbll5", "dhjmhx2k66", "1ufhoyn4mk1", "c9i654s6kb", "22ykj5pa3x5", "51hedvbtmy", "27jdiefjaso", "297x6l97a3", "1w60fmog4sh", "57huqp6b7i", "1inhfvek71o", "2b2lfsh2sh9", "yfmgsihv4c", "x1szj1vgi6", "1qzokcf4ztm", "1b4i1b0dt8c", "2cr6d9or562", "3cco0g93nh", "2e2g96e5jgm", "24b3snjl6bq", "1vlzmcjnbt9", "5cmy4lmoda", "1tx45iwfaxe", "4o3bqqn8ni", "1juhbdsn64d", "1hs9wxnjph1"]
 };
 window.hashCode=function(s){s=String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');let h1=0xdeadbeef^7,h2=0x41c6ce57^7;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
