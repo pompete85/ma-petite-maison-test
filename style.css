@@ -130,3 +130,12 @@ details{background:#fff;border:1px solid #e3d8c3;border-radius:12px;padding:8px 
 
 @media(max-width:600px){header{padding:6px 12px;gap:4px}header h1{font-size:1.05rem}header p{display:none}.pill{padding:5px 9px;font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.fx,.stone.gone{animation:none!important}}
+
+/* Paysage sur téléphone : la maison entière tient dans la hauteur de l'écran,
+   sans élément fixe par-dessus ; le reste de la page défile normalement. */
+@media (orientation:landscape) and (max-height:500px){
+  header{position:static}
+  .stagewrap{justify-content:center}
+  .places{position:static}
+  .stagewrap .scene{flex:none;width:min(100%,calc((100vh - 32px)*1.25));width:min(100%,calc((100dvh - 32px)*1.25));margin-inline:auto}
+}
