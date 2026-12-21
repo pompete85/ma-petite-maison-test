@@ -141,3 +141,10 @@ details{background:#fff;border:1px solid #e3d8c3;border-radius:12px;padding:8px 
 }
 @media (orientation:landscape) and (max-height:500px){#maison,#boutique,#suivi,#compteur,#economies{scroll-margin-top:8px}}
 
+/* Plein écran de la maison : petit bouton discret dans un coin de la scène,
+   maison entière visible sans déformation (ratio de la pièce conservé via --fsr),
+   positions en % et tailles en cqw suivent la nouvelle taille de la scène. */
+.fs-btn{position:absolute;top:10px;left:10px;z-index:2700;min-height:38px;margin:0;padding:6px 11px;border:1px solid #e8ddcc;border-radius:999px;background:rgba(255,250,240,.92);color:#5a4632;font:inherit;font-size:.85rem;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 2px 8px rgba(60,45,25,.16);touch-action:manipulation}
+.fs-btn:active{transform:translateY(1px)}
+.scene:fullscreen{width:min(100vw,calc(100vh*var(--fsr,1.25)));width:min(100vw,calc(100dvh*var(--fsr,1.25)));height:min(100vh,calc(100vw/var(--fsr,1.25)));height:min(100dvh,calc(100vw/var(--fsr,1.25)));margin:auto;border:0;border-radius:0;background:#b7d2dc}
+.scene::backdrop{background:#2e4238}
