@@ -130,23 +130,23 @@ function keepRiders(h){ // si on déplace une terrasse/un meuble, ce qui est des
 /* ---------- boutique ---------- */
 const priceOf=P.priceOf,balance=P.balance;
 let affordable=false;
-function renderShop(){
+const KITS={noel:{name:'Kit Noël',box:'🎄 Kit Noël — 8 décorations',desc:'Grand sapin, cadeaux, bonhomme de neige, traîneau, calendrier de l’Avent, guirlande lumineuse, lanterne, ours en peluche.',price:()=>CONFIG.kitPrice,btn:()=>CONFIG.kitButtonId,codes:()=>CONFIG.kitCodes,ok:'Kit Noël débloqué, merci pour ton soutien ! 🎄'},nouvelan:{name:'Kit Nouvel An',box:'✨ Kit Nouvel An — 8 décorations',desc:'Horloge de minuit, guirlande d’étoiles dorées, feu d’artifice doux, petite table de fête, chat de la Saint-Sylvestre, boules dorées et argentées, bougies dorées, carte de vœux.',price:()=>CONFIG.kit2Price,btn:()=>CONFIG.kit2ButtonId,codes:()=>CONFIG.kit2Codes,ok:'Kit Nouvel An débloqué, merci pour ton soutien ! ✨'}};function renderShop(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.g===group)));
-  const kb=$('kitBox');kb.hidden=group!=='noel';
-  if(group==='noel')kb.innerHTML=state.kit
-    ?'<b>✅ Kit Noël débloqué</b><span>Ses 8 décorations sont gratuites : pose-les où tu veux.</span>'
-    :`<b>🎄 Kit Noël — 8 décorations</b><span>Grand sapin, cadeaux, bonhomme de neige, traîneau, calendrier de l’Avent, guirlande lumineuse, lanterne, ours en peluche.</span><small class="kitnote">Après ton paiement sur PayPal, reviens ici : ton kit se débloque. Si ce n’est pas le cas, saisis le code que tu as reçu.</small><span class="kitrow"><b class="kp">${money(CONFIG.kitPrice)} €</b><button id="kitBuy">Obtenir le kit (PayPal)</button><input id="kitCode" placeholder="J’ai un code" autocomplete="off" maxlength="20"><button id="kitOk">Valider</button></span>`;
-  $('shopItems').innerHTML=ITEMS.filter(i=>i.g===group&&(!affordable||i.kit||i.c<=balance())).sort((a,b)=>(a.kit||0)-(b.kit||0)||a.c-b.c).map(i=>{
-    const locked=i.kit&&!state.kit;
-    const price=i.kit?(state.kit?'Inclus':'🔒 Dans le kit'):money(i.c)+' €';
+  const kb=$('kitBox');kb.hidden=!(group in KITS);
+  if(group in KITS)kb.innerHTML=state.kits[group]
+    ?'<b>✅ '+KITS[group].name+' débloqué</b><span>Ses 8 décorations sont gratuites : pose-les où tu veux.</span>'
+    :`<b>${KITS[group].box}</b><span>${KITS[group].desc}</span><small class="kitnote">Après ton paiement sur PayPal, reviens ici : ton kit se débloque. Si ce n’est pas le cas, saisis le code que tu as reçu.</small><span class="kitrow"><b class="kp">${money(KITS[group].price())} €</b><button id="kitBuy">Obtenir le kit (PayPal)</button><input id="kitCode" placeholder="J’ai un code" autocomplete="off" maxlength="20"><button id="kitOk">Valider</button></span>`;
+  $('shopItems').innerHTML=ITEMS.filter(i=>i.g===group&&(!affordable||i.kit||i.c<=balance())).sort((a,b)=>((a.kit?1:0)-(b.kit?1:0))||a.c-b.c).map(i=>{
+    const locked=i.kit&&!state.kits[i.kit];
+    const price=i.kit?(state.kits[i.kit]?'Inclus':'🔒 Dans le kit'):money(i.c)+' €';
     const dis=locked||(!i.kit&&balance()<i.c);
     return `<div class="prod${locked?' locked':''}"><div class="th"><img loading="lazy" src="assets/items/${i.id}.webp" alt=""></div><b>${i.n}</b><span class="pr">${price}</span><button data-b="${i.id}" ${dis?'disabled':''}>${i.kit?'Poser':'Acheter'}</button></div>`}).join('');
 }
 function buy(id){
-  const I=IT[id];if(!I||balance()<priceOf(id)||(I.kit&&!state.kit))return;
+  const I=IT[id];if(!I||balance()<priceOf(id)||(I.kit&&!state.kits[I.kit]))return;
   const outdoorItem=I.g==='jardin'||I.g==='terrasse';let to=cur;
   if(outdoorItem&&SC[cur].indoor&&I.t!=='small')to='jardin';   // les petits pots et lanternes peuvent aussi décorer l'intérieur
-  if(!outdoorItem&&I.g!=='noel'&&!SC[cur].indoor&&I.t!=='small')to='salon';   // vases, lampes, livres : aussi sur une table de jardin
+  if(!outdoorItem&&(I.g!=='noel'&&I.g!=='nouvelan')&&!SC[cur].indoor&&I.t!=='small')to='salon';   // vases, lampes, livres : aussi sur une table de jardin
   const o={id:uid(),e:id,s:to,x:50,y:90,k:1,f:0,on:null};
   state.items.push(o);spawn(o);
   go(to);select(o.id);save();P.update&&P.update();
@@ -155,30 +155,30 @@ function buy(id){
 function remove(id){const i=state.items.findIndex(o=>o.id===id);if(i<0)return;state.items.forEach(q=>{if(q.on===id){const e=eff(q);q.on=null;q.x=e.x;q.y=e.y}});state.items.splice(i,1);sel=null;save();drawAll();P.update&&P.update()}
 
 /* ---------- kit de Noël et contribution ---------- */
-function payKit(){ // même formulaire que le bouton « Acheter » PayPal, ouvert dans un nouvel onglet
-  if(CONFIG.kitButtonId){
+function payKit(kitId){ // même formulaire que le bouton « Acheter » PayPal, ouvert dans un nouvel onglet
+  if(KITS[kitId].btn()){
     const f=document.createElement('form');f.method='post';f.action='https://www.paypal.com/cgi-bin/webscr';f.target='_blank';f.style.display='none';
-    [['cmd','_s-xclick'],['hosted_button_id',CONFIG.kitButtonId],['currency_code','EUR']].forEach(([n,v])=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i)});
+    [['cmd','_s-xclick'],['hosted_button_id',KITS[kitId].btn()],['currency_code','EUR']].forEach(([n,v])=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i)});
     document.body.appendChild(f);f.submit();setTimeout(()=>f.remove(),1500);
-  }else if(CONFIG.kitUrl)window.open(CONFIG.kitUrl,'_blank','noopener');
+  }else if(kitId==='noel'&&CONFIG.kitUrl)window.open(CONFIG.kitUrl,'_blank','noopener');
   else toast('Le lien de paiement du kit arrive bientôt.');
 }
-function unlockKit(raw){
+function unlockKit(raw,kitId){
   const h=hashCode(raw);
-  if(!raw||!CONFIG.kitCodes.includes(h)){toast('Ce code ne fonctionne pas. Vérifie-le et réessaie.');return false}
-  state.kit=true;save();P.update&&P.update();toast('Kit Noël débloqué, merci pour ton soutien ! 🎄');return true;
+  if(!raw||!KITS[kitId].codes().includes(h)){toast('Ce code ne fonctionne pas. Vérifie-le et réessaie.');return false}
+  state.kits[kitId]=true;if(kitId==='noel')state.kit=true;save();P.update&&P.update();toast(KITS[kitId].ok);return true;
 }
-$('kitBox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='kitCode')unlockKit(e.target.value)});
+$('kitBox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='kitCode')unlockKit(e.target.value,group)});
 $('kitBox').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='kitBuy')payKit();
-  if(b.id==='kitOk')unlockKit($('kitCode').value);
+  if(b.id==='kitBuy')payKit(group);
+  if(b.id==='kitOk')unlockKit($('kitCode').value,group);
 });
 $('donate').href=CONFIG.donateUrl;
 (function(){ // retour de paiement : l'adresse contient ?kit=CODE -> déblocage automatique, puis on nettoie l'adresse
-  try{const u=new URL(location.href),c=u.searchParams.get('kit');
-    if(c){u.searchParams.delete('kit');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);
-      setTimeout(()=>{if(unlockKit(c)){group='noel';openShop();renderShop()}},300)}}catch(e){}
+  try{const u=new URL(location.href),c=u.searchParams.get('kit'),c2=u.searchParams.get('kit2');
+    if(c||c2){u.searchParams.delete('kit');u.searchParams.delete('kit2');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);
+      setTimeout(()=>{if(c&&unlockKit(c,'noel')){group='noel';openShop();renderShop()}else if(c2&&unlockKit(c2,'nouvelan')){group='nouvelan';openShop();renderShop()}},300)}}catch(e){}
 })();
 
 /* ---------- navigation ---------- */
@@ -250,7 +250,7 @@ function convertOld(list){
     const indoor=IT[it.e].g==='maison';
     let s=it.s&&SC[it.s]?it.s:(indoor?'salon':'dehors');
     if(indoor&&!SC[s].indoor)s='salon';
-    if(!indoor&&IT[it.e].g!=='noel'&&SC[s].indoor&&IT[it.e].t!=='small')s='jardin';
+    if(!indoor&&(IT[it.e].g!=='noel'&&IT[it.e].g!=='nouvelan')&&SC[s].indoor&&IT[it.e].t!=='small')s='jardin';
     const o={id:uid(),e:it.e,s,x:+it.x||50,y:+it.y||90,k:1,f:it.m?1:0,on:null};
     clampPos(o);out.push(o);
   }
