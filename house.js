@@ -274,3 +274,36 @@ P.house={go,renderShop,buy,select,drawAll,payKit,unlockKit,dims,eff,clampPos,hit
 P.go=go;P.unlockKit=unlockKit;
 drawAll();P.onScene&&P.onScene(cur);
 })();
+
+/* ---------- plein écran de la maison (petit bouton ⛶ dans la scène) ----------
+   La scène passe en plein écran en gardant le ratio de la pièce affichée
+   (--fsr, lu juste avant l'entrée) : maison entière visible, sans déformation,
+   meubles toujours déplaçables et redimensionnables (positions en %, tailles en cqw).
+   Un second toucher sur le bouton, ou le geste système, sort du plein écran.
+   Quand l'API n'est pas permise (notamment iPhone Safari), message doux, sans erreur. */
+(()=>{
+  const scene=document.getElementById('scene'),btn=document.getElementById('fsBtn');
+  if(!scene||!btn)return;
+  const fsElement=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+  const canFs=()=>!!((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&(scene.requestFullscreen||scene.webkitRequestFullscreen));
+  const doux=()=>{const m='Sur cet appareil, le plein écran n’est pas permis ici. Ajoute « Ma petite maison » à ton écran d’accueil pour la voir en grand, sans les barres du navigateur. 💛';
+    if(window.PPP&&PPP.toast)PPP.toast(m);
+    else{const t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),5200)}}};
+  const sync=()=>{const fs=fsElement()===scene;
+    btn.textContent=fs?'⛶ Quitter le plein écran':'⛶ Plein écran';
+    btn.setAttribute('aria-label',fs?'Quitter le plein écran':'Mettre la maison en plein écran');};
+  btn.addEventListener('pointerdown',e=>e.stopPropagation());
+  btn.addEventListener('click',async e=>{
+    e.stopPropagation();
+    try{
+      if(fsElement()){await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen());return}
+      if(!canFs()){doux();return}
+      const r=scene.getBoundingClientRect();
+      if(r.height>0)scene.style.setProperty('--fsr',(r.width/r.height).toFixed(4));
+      await (scene.requestFullscreen?scene.requestFullscreen():scene.webkitRequestFullscreen());
+    }catch(_){doux()}
+  });
+  document.addEventListener('fullscreenchange',sync);
+  document.addEventListener('webkitfullscreenchange',sync);
+  sync();
+})();
