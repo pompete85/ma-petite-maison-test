@@ -184,7 +184,7 @@ $('donate').href=CONFIG.donateUrl;
 /* ---------- navigation ---------- */
 function go(id){if(!SC[id])return;cur=id;state.scene=id;if(sel&&byId(sel)?.s!==id)sel=null;drawAll();P.onScene&&P.onScene(id);save()}
 function openShop(){$('shop').hidden=false;$('shopToggle').setAttribute('aria-expanded','true');$('shopToggle').textContent='🛍️ Fermer la boutique ▴'}
-$('places').innerHTML=SCENES.map(s=>`<button data-s="${s.id}">${s.emoji} ${s.label}</button>`).join('');
+$('places').innerHTML=SCENES.map(s=>`<button data-s="${s.id}">${s.label}</button>`).join('');
 $('places').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.s)});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){group=b.dataset.g;renderShop()}});
 $('shopItems').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)buy(b.dataset.b)});
