@@ -60,12 +60,12 @@ function drawAll(){
 function refresh(){ // repositionne sans tout reconstruire
   world.querySelectorAll('.obj').forEach(n=>{const o=byId(n.dataset.id);if(o)place(n,o)});showTools();
 }
-function showTools(){
+addEventListener('resize',()=>showTools());document.addEventListener('fullscreenchange',()=>requestAnimationFrame(()=>showTools()));function showTools(){
   const o=sel&&byId(sel);if(!o||o.s!==cur){tools.hidden=true;return}
   const d=dims(o),e=eff(o);tools.hidden=false;
   const r=sceneEl.getBoundingClientRect();
-  tools.style.left=clamp(e.x,12,88)+'%';
-  tools.style.top=Math.max(9,e.y-d.sh-1)+'%';
+  const wrap=tools.parentElement,sr=sceneEl.getBoundingClientRect(),wr=wrap.getBoundingClientRect(),tw=tools.offsetWidth,th=tools.offsetHeight,cx=sr.left-wr.left+e.x/100*sr.width;let top=sr.top-wr.top+(e.y-d.sh)/100*sr.height-th-8;if(top<8)top=sr.top-wr.top+e.y/100*sr.height+8;tools.style.left=clamp(cx-tw/2,8,Math.max(8,wr.width-tw-8))+'px';tools.style.top=clamp(top,8,Math.max(8,wr.height-th-8))+'px';
+  /* barre ancrée à la scène, bornée au conteneur */
   void r;
 }
 function select(id){sel=id;world.querySelectorAll('.obj').forEach(n=>n.classList.toggle('sel',n.dataset.id===id));showTools()}
