@@ -113,7 +113,7 @@ $('evAdd').addEventListener('click',()=>{
   if(ts>Date.now()){toast('Choisis une heure déjà passée.');return}
   addEvent($('evKind').value,ts);$('cMsg').textContent='Ajouté à '+v+'.';
 });
-$('goBilan').addEventListener('click',()=>{$('economies').scrollIntoView({behavior:'smooth',block:'start'})});
+$('goBilan').addEventListener('click',()=>{const el=$('economies');el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});});
 
 /* ---------- bilan du soir ---------- */
 const TRIGGERS=['Stress','Pause','Café','Repas','Apéro','Ennui','Fatigue','Habitude'];
@@ -202,7 +202,7 @@ hardBtn.addEventListener('click',()=>setHard(!document.body.classList.contains('
 $('v30hardOff').addEventListener('click',()=>setHard(false));
 $('v30held').addEventListener('click',()=>{$('btnEnvie').click();setHard(false)});
 $('goMaison').addEventListener('click',()=>$('maison').scrollIntoView({behavior:'smooth'}));
-$('goSuivi').addEventListener('click',()=>$('suivi').scrollIntoView({behavior:'smooth'}));
+$('goSuivi').addEventListener('click',()=>{const el=$('compteur');el.open=true;el.scrollIntoView({behavior:'smooth'});});
 
 /* ---------- mon départ (réglages) ---------- */
 function openSetup(){
