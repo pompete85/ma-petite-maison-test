@@ -215,7 +215,40 @@ function solidAt(n,x,y){
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const px=cx+dx,py=cy+dy;if(px>=0&&py>=0&&px<I.mw&&py<I.mh&&m[py*I.mw+px])return true}
   return false;
 }
-const hitAt=(x,y)=>document.elementsFromPoint(x,y).find(n=>n.classList&&n.classList.contains('obj')&&solidAt(n,x,y))||null;
+/* Zone de toucher généreuse pour le doigt : distance en px écran jusqu'à la partie
+   VISIBLE la plus proche (pas le rectangle transparent). Un petit objet proche
+   du doigt gagne sur un gros meuble touché exactement juste à côté, pour rester
+   attrapable posé sur lui ou à côté de lui ; sinon le toucher exact garde
+   l'ordre d'empilement, puis on prend l'objet visible le plus proche. */
+function distSolid(n,x,y){
+  const o=byId(n.dataset.id),I=o&&IT[o.e],r=n.getBoundingClientRect();
+  const dxr=Math.max(r.left-x,0,x-r.right),dyr=Math.max(r.top-y,0,y-r.bottom);
+  if(!I||!I.mb)return Math.hypot(dxr,dyr);
+  if(dxr>40||dyr>40)return 1e9;
+  const m=mask(I),cw=r.width/I.mw,ch=r.height/I.mh;let best=1e9;
+  for(let py=0;py<I.mh;py++)for(let px=0;px<I.mw;px++){
+    if(!m[py*I.mw+px])continue;
+    const left=r.left+(o.f?I.mw-1-px:px)*cw,top=r.top+py*ch;
+    const dx=Math.max(left-x,0,x-left-cw),dy=Math.max(top-y,0,y-top-ch),d=dx*dx+dy*dy;
+    if(d<best)best=d;
+    if(!best)return 0;
+  }
+  return Math.sqrt(best);
+}
+const hitAt=(x,y)=>{
+  const exact=document.elementsFromPoint(x,y).find(n=>n.classList&&n.classList.contains('obj')&&solidAt(n,x,y))||null;
+  let small=null,near=null;
+  world.querySelectorAll('.obj').forEach(n=>{
+    const r=n.getBoundingClientRect(),d=distSolid(n,x,y);
+    if(d>36)return;
+    const c={n,d,score:d+Math.min(28,Math.max(r.width,r.height))*.15};
+    if(Math.max(r.width,r.height)<=72&&(!small||c.score<small.score))small=c;
+    if(!near||c.score<near.score)near=c;
+  });
+  if(small&&(!exact||small.d<=20))return small.n;
+  if(exact)return exact;
+  return near?near.n:null;
+};
 
 /* ---------- glisser libre ---------- */
 world.addEventListener('pointerdown',e=>{
@@ -228,7 +261,7 @@ world.addEventListener('pointerdown',e=>{
   e.preventDefault();
 });
 window.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.id)return;
+  if(!drag||e.pointerId!==drag.id)return;e.preventDefault();
   const dx=(e.clientX-drag.sx)/drag.r.width*100,dy=(e.clientY-drag.sy)/drag.r.height*100,o=drag.o;
   if(!drag.moved){if(Math.hypot(dx,dy)<.6)return;drag.moved=true;o.on=null;drag.n.classList.add('dragging')}
   o.x=drag.ox+dx;o.y=drag.oy+dy;clampPos(o);keepRiders(o);refresh();
