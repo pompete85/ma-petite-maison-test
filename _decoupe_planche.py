@@ -23,7 +23,7 @@ for name, box in items:
     crop = arr[y0:y1, x0:x1]
     dist = np.sqrt(((crop - bg) ** 2).sum(axis=2))
     bg_like = dist < 55
-    eroded = ndimage.binary_erosion(bg_like, iterations=1)
+    eroded = ndimage.binary_erosion(bg_like, iterations=1, border_value=1)
     lab, n = ndimage.label(eroded)
     border = set(np.unique(np.concatenate([lab[0,:], lab[-1,:], lab[:,0], lab[:,-1]]))) - {0}
     flooded = np.isin(lab, list(border))
@@ -44,17 +44,21 @@ for name, box in items:
     keep = ndimage.binary_fill_holes(keep)
     keep = ndimage.binary_closing(keep, iterations=1)
     keep = ndimage.binary_fill_holes(keep)
+    print(name, 'part objet', round(float(keep.mean()), 3))
+    assert 0.03 < keep.mean() < 0.75, name
     alpha = Image.fromarray((keep * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.1))
     a = np.asarray(alpha).astype(np.float32)
     a = np.clip((a - 25) * 255 / 205, 0, 255).astype(np.uint8)
     rgba = np.dstack([crop.astype(np.uint8), a])
     img = Image.fromarray(rgba, 'RGBA')
     bbox = Image.fromarray(a).getbbox()
+    assert bbox[2]-bbox[0] < 0.92*img.width and bbox[3]-bbox[1] < 0.98*img.height, (name, bbox)
     pad = 14
     bbox = (max(0,bbox[0]-pad), max(0,bbox[1]-pad), min(img.width,bbox[2]+pad), min(img.height,bbox[3]+pad))
     img = img.crop(bbox)
     scale = 520 / max(img.size)
     img = img.resize((round(img.width*scale), round(img.height*scale)), Image.LANCZOS)
+    assert img.getpixel((2,2))[3] < 20 and img.getpixel((img.width-3,2))[3] < 20
     path = 'assets/items/' + name + '.webp'
     img.save(path, 'WEBP', quality=92, method=6)
     if name == 'classicLamp':
@@ -94,9 +98,10 @@ for name, img in results.items():
         assert cnt == 1, (name, k)
         seg = seg2
     src = src[:m.start()] + seg + src[m.start()+3000:]
-    print('masque', name, vals)
+    print('masque', name, img.width, img.height, mw, mh)
 open('data.js', 'w', encoding='utf-8').write(src)
 sw = open('service-worker.js', encoding='utf-8').read()
 sw = sw.replace('ma-petite-maison-v126', 'ma-petite-maison-v127')
+assert 'ma-petite-maison-v127' in sw
 open('service-worker.js', 'w', encoding='utf-8').write(sw)
 print('termine')
