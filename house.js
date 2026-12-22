@@ -29,13 +29,13 @@ function eff(o){ // position réelle (un objet posé sur un meuble suit son meub
   if(o.on){const h=byId(o.on);if(h&&h.s===o.s&&!h.on){const e=eff(h);if(IT[h.e].plat)return{x:e.x+(o.dx||0),y:e.y+(o.dy||0)};const d=dims(h);return{x:e.x+(o.dx||0),y:e.y-d.sh*IT[h.e].surf}}o.on=null}
   return{x:o.x,y:o.y};
 }
-function clampPos(o){ // LA seule règle : tout reste dans la pièce, rien n'est coupé
+function clampPos(o){ // LA seule règle : tout reste dans la pièce, rien n'est coupé ; S.yMin (extérieur) élargit la pose vers la façade/clôture sans changer S.y1, référence de profondeur : positions et tailles déjà sauvegardées inchangées
   const S=SC[o.s],I=IT[o.e];
   o.k=clamp(o.k||1,.6,I.plat?6:I.g==='terrasse'?5:4);
   for(let i=0;i<30;i++){
     const d=dims(o);
     const top=I.t==='wall'?S.wallTop:S.top;
-    const yMin=I.t==='wall'?top+d.sh:(I.t==='rug'?S.y1:Math.max(S.y1,top+d.sh));
+    const yMin=I.t==='wall'?top+d.sh:(I.t==='rug'?S.y1:Math.max(S.yMin??S.y1,top+d.sh));
     const yMax=I.t==='wall'?S.y1-1.5:S.y2;
     if(d.sw<=S.x2-S.x1&&yMin<=yMax){o.x=clamp(o.x,S.x1+d.sw/2,S.x2-d.sw/2);o.y=clamp(o.y,yMin,yMax);return}
     o.k*=.95;
