@@ -230,7 +230,7 @@ function openSetup(){
 $('v30setup').addEventListener('click',openSetup);
 
 
-/* ---------- récompenses dans la vraie vie ---------- */
+/* ---------- petits plaisirs réels ---------- */
 function rwRender(){
   const L=$('rwList');L.textContent='';const b=P.balance();
   state.rewards.forEach((r,i)=>{
