@@ -95,7 +95,7 @@ function spawn(o){
     for(const h of hosts){const r=perchHalf(h,o),ds=dims(o),taken=inScene(o.s).filter(q=>q.on===h.id);
       for(const f of [0,-1,1,-.5,.5]){const dx=f*r;if(!taken.some(q=>Math.abs((q.dx||0)-dx)<ds.w*.9)){o.on=h.id;o.dx=dx;o.x=h.x+dx;o.y=h.y;return}}}
   }
-  if(I.t==='wall'){o.y=S.wallTop+(S.y1-S.wallTop)*.5+dims(o).h/2;o.x=50;clampPos(o);o.x=freeSpot(o).x;clampPos(o);return}
+  if(I.t==='wall'){o.y=I.id==='chandelier'?S.wallTop+dims(o).h:S.wallTop+(S.y1-S.wallTop)*.5+dims(o).h/2;o.x=50;clampPos(o);o.x=freeSpot(o).x;clampPos(o);return}
   if(I.t==='rug'){o.x=50;o.y=S.y1+(S.y2-S.y1)*.6;clampPos(o);return}
   o.x=50;o.y=S.y1+(S.y2-S.y1)*.85;clampPos(o);const p=freeSpot(o);o.x=p.x;o.y=p.y;clampPos(o);
 }
