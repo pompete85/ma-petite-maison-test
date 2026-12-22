@@ -196,3 +196,19 @@ header .pill.sos-top:hover{background:#8f1d17}
 .fold>summary::after{content:"▾";flex:none;font-size:1.25rem;line-height:1;color:#7a8b6f;transition:transform .2s}
 .fold[open]>summary::after{transform:rotate(180deg)}
 .fold[open]>summary{margin-bottom:10px}
+
+
+/* Boutons des pièces colorés : une couleur douce par pièce, pièce active plus soutenue, en gras, avec bordure et ombre nettes. Réversible : retirer ce bloc. */
+.places button[data-s="dehors"]{background:#f7e7c3;border-color:#d9b96f;color:#4a3812}
+.places button[data-s="salon"]{background:#f4d3c0;border-color:#d99a76;color:#542c18}
+.places button[data-s="chambre"]{background:#f6d7dd;border-color:#d69aa8;color:#552a36}
+.places button[data-s="cuisine"]{background:#dbe7d2;border-color:#9db892;color:#2f4529}
+.places button[data-s="sdb"]{background:#d3e5f0;border-color:#93b8d2;color:#27485f}
+.places button[data-s="jardin"]{background:#d9edc9;border-color:#a4c98a;color:#304d1e}
+.places button.on,.places button.active{font-weight:800}
+.places button[data-s="dehors"].on,.places button[data-s="dehors"].active{background:#ecc987;border-color:#b8862f;color:#3d2c0c;box-shadow:inset 0 0 0 2px #b8862f,0 3px 10px rgba(122,84,20,.38)}
+.places button[data-s="salon"].on,.places button[data-s="salon"].active{background:#eaa982;border-color:#b85f38;color:#47220f;box-shadow:inset 0 0 0 2px #b85f38,0 3px 10px rgba(140,70,35,.38)}
+.places button[data-s="chambre"].on,.places button[data-s="chambre"].active{background:#eeb0bf;border-color:#b25d75;color:#47202b;box-shadow:inset 0 0 0 2px #b25d75,0 3px 10px rgba(140,70,90,.38)}
+.places button[data-s="cuisine"].on,.places button[data-s="cuisine"].active{background:#9fbf92;border-color:#58764e;color:#22371d;box-shadow:inset 0 0 0 2px #58764e,0 3px 10px rgba(70,100,60,.40)}
+.places button[data-s="sdb"].on,.places button[data-s="sdb"].active{background:#a8cbe4;border-color:#527fa3;color:#1d3a4f;box-shadow:inset 0 0 0 2px #527fa3,0 3px 10px rgba(60,100,135,.40)}
+.places button[data-s="jardin"].on,.places button[data-s="jardin"].active{background:#b0d98f;border-color:#5e8f3e;color:#243d14;box-shadow:inset 0 0 0 2px #5e8f3e,0 3px 10px rgba(80,120,45,.40)}
