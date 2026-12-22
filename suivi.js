@@ -1,9 +1,8 @@
-/* Ma petite maison — suivi : compteur en direct, bilan du soir, pierres, SOS, récompenses, sauvegarde. */
+/* Ma petite maison — suivi : compteur en direct, bilan du soir, SOS, récompenses, sauvegarde. */
 (()=>{
 'use strict';
 const P=window.PPP,$=P.$,state=P.state,toast=m=>P.toast(m),money=P.money,p2=P.p2,today=P.today,save=()=>P.save();
 const WAKE_FROM=7,WAKE_TO=23,WAKE_H=WAKE_TO-WAKE_FROM;
-const STONES=['ENVIE','STRESS','HABITUDE','MANQUE','TENSION','PEUR'];
 const fr1=n=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
 const dayOf=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
 const sod=day=>{const a=day.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]).getTime()};
@@ -44,7 +43,7 @@ function fx(list,n){
   for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fx';s.textContent=list[i%list.length];s.style.left=(25+Math.random()*50)+'%';s.style.top=(55+Math.random()*25)+'%';s.style.animationDelay=(i*.12)+'s';L.appendChild(s);setTimeout(()=>s.remove(),2300)}
 }
 
-/* ---------- mise à jour générale (économies, pierres, objectif, boutique) ---------- */
+/* ---------- mise à jour générale (économies, objectif, boutique) ---------- */
 function refreshHeader(){
   const b=money(P.balance());$('savings').textContent=b;$('savings2').textContent=b;$('day').textContent=P.dayNo();
   const sub=$('v30sub');if(sub)sub.textContent='Cagnotte : '+b+' euros';
@@ -53,31 +52,8 @@ function goal(){
   const b=P.balance(),nx=ITEMS.filter(i=>!i.kit&&i.c>b).sort((x,y)=>x.c-y.c)[0];
   $('goalLine').textContent=nx?'🎯 Prochain objectif : '+nx.n+' ('+nx.c+' €) — il te manque '+money(nx.c-b)+' €.':'🎯 Tu peux tout acheter, bravo !';
 }
-function update(){
-  const al=P.credit();
-  while(state.gone.length>al)state.gone.pop();
-  const l=6-state.gone.length,s=P.cleanScore(),ready=al-state.gone.length,r=P.nextIn();
-  $('wallText').textContent=l===0?'Le passage est ouvert ❤️':l+' pierre'+(l>1?'s':'')+' à retirer.';
-  $('stonePile').textContent='🪨 Pierres récupérées : '+state.gone.length;
-  $('progressFill').style.width=(s/P.STONE_MAX*100)+'%';
-  const lbl=l===0?'Le mur est entièrement ouvert. Quel chemin parcouru !':ready>0?'Une pierre est prête : retire-la du mur ! 🪨':'Encore '+r+' jour'+(r>1?'s':'')+' sans tabac pour la prochaine pierre ('+(6-l)+'/6 retirées).';
-  $('progressLabel').textContent=lbl;$('v30goal').textContent='Objectif : '+lbl;
-  document.querySelectorAll('#stoneLayer .stone').forEach((b,i)=>b.classList.toggle('gone',state.gone.includes(i)));
-  refreshHeader();goal();rwRender();
-  P.house&&P.house.renderShop();
-  save();
-}
-P.update=update;
+function update(){refreshHeader();goal();rwRender();P.house&&P.house.renderShop();save();}P.update=update;
 
-/* ---------- pierres du mur (visibles devant la maison) ---------- */
-$('stoneLayer').innerHTML=STONES.map((n,i)=>'<button type="button" class="stone" data-i="'+i+'" aria-label="Retirer la pierre '+n.toLowerCase()+'" style="top:'+(44.3+5.75*i)+'%">'+n+'</button>').join('');
-$('stoneLayer').addEventListener('click',e=>{
-  const b=e.target.closest('.stone');if(!b)return;const i=+b.dataset.i;
-  if(state.gone.includes(i))return;
-  if(state.gone.length>=P.credit()){toast('Encore '+P.nextIn()+' point(s) pour la prochaine pierre. Les journées non renseignées sont comptées automatiquement comme sans cigarette ; tu peux corriger un jour si besoin.');return}
-  state.gone.push(i);b.classList.add('gone');toast('Une pierre de moins ! 💪');fx(['🪨','✨','💪'],5);update();
-});
-P.onScene=id=>{$('stoneLayer').hidden=id!=='dehors'};
 
 /* ---------- compteur en direct ---------- */
 let rk='';
@@ -149,7 +125,7 @@ document.querySelectorAll('[data-stp]').forEach(b=>b.addEventListener('click',()
 ['smoked','cravings'].forEach(id=>$(id).addEventListener('input',preview));
 function preview(){
   const n=Math.max(0,parseInt($('smoked').value)||0),pd=state.perDay,av=Math.max(0,pd-n);
-  $('evePreview').innerHTML='<span>🚭 <b>'+av+'</b> évitée'+plural(av,'','s')+' sur '+pd+'</span><span>🪙 <b>+'+money(av/pp()*state.price)+' €</b></span>'+(n===0?'<span>🪨 <b>+1 jour</b> vers la prochaine pierre</span>':'');
+  $('evePreview').innerHTML='<span>🚭 <b>'+av+'</b> évitée'+plural(av,'','s')+' sur '+pd+'</span><span>🪙 <b>+'+money(av/pp()*state.price)+' €</b></span>'+(n===0?'<span>🏠 <b>+1 jour</b> pour ta maison</span>':'');
 }
 function syncBilan(force){
   const day=$('logDate').value||today(),d=state.daily[day],evc=cnt(day,'cig'),evk=cnt(day,'envie'),has=evOn(day).length>0;
@@ -161,22 +137,21 @@ function syncBilan(force){
 }
 $('logDate').max=today();$('logDate').value=today();$('logDate').addEventListener('change',()=>syncBilan(true));
 const TIPS=['Demain, repère l’heure où l’envie est la plus forte : tu pourras la préparer à l’avance.','Demain, un grand verre d’eau dès qu’une envie monte : ça aide vraiment.','Demain est une page blanche. Un pas à la fois suffit.','Note chaque envie traversée : tu verras à quel point tu en traverses !','Ce soir, tu peux être fier·e d’avoir pris ce moment pour toi.'];
-function bilanText(n,pd,av,gain,back,canRemove){
+function bilanText(n,pd,av,gain){
   if(n===0)return{tone:'good',emoji:'🌟',title:pick(['Journée sans tabac, bravo !','Une journée 100 % sans cigarette !','Quelle belle journée !']),text:'Tu as évité '+av+' cigarette'+plural(av,'','s')+' et mis '+gain+' € de côté.'+(canRemove>0?' Une pierre peut maintenant être retirée du mur.':''),say:'Une belle journée ! 💪'};
-  const stone=back?' '+(back>1?back+' pierres reviennent':'Une pierre revient')+' sur le mur, mais ta maison, tes objets et tes économies restent.':' Ta maison, tes objets et tes économies restent.';
-  if(n<pd/2)return{tone:'soft',emoji:'🌱',title:pick(['Une belle avancée !','Tu as bien tenu aujourd’hui','Ça compte vraiment']),text:'Tu as évité '+av+' cigarette'+plural(av,'','s')+' sur '+pd+' : +'+gain+' €.'+stone,say:'Beau travail ! 🌱'};
-  if(n<pd)return{tone:'warm',emoji:'🌤️',title:pick(['Une journée à ton rythme','Un pas de plus, même partiel','Tu avances, doucement']),text:av+' cigarette'+plural(av,'','s')+' évitée'+plural(av,'','s')+' sur '+pd+' : +'+gain+' €.'+stone,say:'On continue doucement. ❤️'};
-  return{tone:'hug',emoji:'💛',title:pick(['Une journée difficile, et tu es là','Merci de ta franchise','Demain, on reprend ensemble']),text:'Venir faire ton bilan, c’est déjà prendre soin de toi.'+stone,say:'On reprend doucement. ❤️'};
+    if(n<pd/2)return{tone:'soft',emoji:'🌱',title:pick(['Une belle avancée !','Tu as bien tenu aujourd’hui','Ça compte vraiment']),text:'Tu as évité '+av+' cigarette'+plural(av,'','s')+' sur '+pd+' : +'+gain+' €.',say:'Beau travail ! 🌱'};
+  if(n<pd)return{tone:'warm',emoji:'🌤️',title:pick(['Une journée à ton rythme','Un pas de plus, même partiel','Tu avances, doucement']),text:av+' cigarette'+plural(av,'','s')+' évitée'+plural(av,'','s')+' sur '+pd+' : +'+gain+' €.',say:'On continue doucement. ❤️'};
+  return{tone:'hug',emoji:'💛',title:pick(['Une journée difficile, et tu es là','Merci de ta franchise','Demain, on reprend ensemble']),text:'Venir faire ton bilan, c’est déjà prendre soin de toi.',say:'On reprend doucement. ❤️'};
 }
 $('saveLog').addEventListener('click',()=>{
   const day=$('logDate').value||today();
   if(day>today()||day<state.start){toast('Choisis un jour entre ta date de départ et aujourd’hui.');return}
-  const n=Math.max(0,parseInt($('smoked').value)||0),pd=state.perDay,before=state.gone.length,cr=Math.max(0,parseInt($('cravings').value)||0);
+  const n=Math.max(0,parseInt($('smoked').value)||0),pd=state.perDay,cr=Math.max(0,parseInt($('cravings').value)||0);
   state.smoked=n;state.cravings=cr;state.trigger=$('trigger').value.trim();state.log[day]=n;
   state.daily[day]={smoked:n,cravings:cr,trigger:state.trigger,validatedAt:Date.now()};
   const av=Math.max(0,pd-n),gain=money(av/pp()*state.price);
   update();
-  const back=Math.max(0,before-state.gone.length),canRemove=Math.max(0,P.credit()-state.gone.length),r=bilanText(n,pd,av,gain,back,canRemove),st=streak(),has=evOn(day).length>0;
+  const r=bilanText(n,pd,av,gain),st=streak(),has=evOn(day).length>0;
   $('recap').hidden=false;
   $('recap').innerHTML='<div class="recap-card '+r.tone+'"><div class="recap-emoji">'+r.emoji+'</div><h4>'+r.title+'</h4><p>'+r.text+'</p><div class="recap-tiles"><div><b>'+av+'</b><small>évitée'+plural(av,'','s')+'</small></div><div><b>+'+gain+' €</b><small>de côté</small></div><div><b>'+cr+'</b><small>envie'+plural(cr,'','s')+' traversée'+plural(cr,'','s')+'</small></div>'+(st>0?'<div><b>'+st+'</b><small>jour'+plural(st,'','s')+' d’affilée</small></div>':'<div><b>'+Math.round(totalAvoided(Date.now()))+'</b><small>évitées depuis le départ</small></div>')+'</div>'+(has?'<div class="tiny">Ta journée, heure par heure</div><div class="hours mini">'+hoursHTML(day,Date.now())+'</div>':'')+'<p class="recap-tip">🌙 '+pick(TIPS)+'</p></div>';
   setTimeout(()=>$('recap').scrollIntoView({behavior:'smooth',block:'nearest'}),60);
@@ -204,7 +179,7 @@ function renderHistory(){
 }
 
 /* ---------- SOS ---------- */
-const SOS_MSGS=["Cette envie va passer, comme une vague. Reste là, je suis avec toi. 🌊","Tu n’as pas besoin de tenir toute ta vie, juste les prochaines minutes. 💪","Chaque envie traversée sans fumer compte déjà comme une victoire. 🏆","Bois un grand verre d’eau, ça aide vraiment. 💧","Tu es capable de traverser ça, une respiration à la fois. 🌿","Une envie ne dure que quelques minutes. Regarde ta maison : tu l’as construite. 🏡","Tu as déjà tenu jusqu’ici, bravo, vraiment. 👏","Change de pièce, bouge un peu : l’envie va se calmer. 🚶","Pense à ce que tu t’offriras avec tes économies. 🛋️","Tu fais ça pour toi, et c’est précieux. ❤️","Un petit pas à la fois, c’est comme ça que les murs tombent. 🧱","Croque une pomme ou mâche un chewing-gum : ça occupe la bouche. 🍎","Même si ça tire fort maintenant, ça va redescendre. 🌤️","Écris ou appelle quelqu’un : une minute de partage peut suffire. 💬","On n’est pas obligé de traverser ça sans soutien : Tabac Info Service, 39 89. 📞","Chaque jour sans tabac, ton souffle te dit merci. 🫁","Observe ton envie comme un nuage qui passe. ☁️","Tu as plus de force que tu ne le crois. ✨","Occupe tes mains : étire-toi, range, dessine. 🙌","Pense à la prochaine pierre que tu vas retirer. 🪨","Rester là, c’est déjà un acte de courage. 🌟","Une envie traversée, c’est un muscle qui se renforce. 💪","Si ça glisse un jour, ta maison reste debout. Aujourd’hui, tu peux tenir. 🏡","Respire par le nez, expire longuement. Encore une fois. 🌬️"];
+const SOS_MSGS=["Cette envie va passer, comme une vague. Reste là, je suis avec toi. 🌊","Tu n’as pas besoin de tenir toute ta vie, juste les prochaines minutes. 💪","Chaque envie traversée sans fumer compte déjà comme une victoire. 🏆","Bois un grand verre d’eau, ça aide vraiment. 💧","Tu es capable de traverser ça, une respiration à la fois. 🌿","Une envie ne dure que quelques minutes. Regarde ta maison : tu l’as construite. 🏡","Tu as déjà tenu jusqu’ici, bravo, vraiment. 👏","Change de pièce, bouge un peu : l’envie va se calmer. 🚶","Pense à ce que tu t’offriras avec tes économies. 🛋️","Tu fais ça pour toi, et c’est précieux. ❤️","Un petit pas à la fois, c’est comme ça que les murs tombent. 🧱","Croque une pomme ou mâche un chewing-gum : ça occupe la bouche. 🍎","Même si ça tire fort maintenant, ça va redescendre. 🌤️","Écris ou appelle quelqu’un : une minute de partage peut suffire. 💬","On n’est pas obligé de traverser ça sans soutien : Tabac Info Service, 39 89. 📞","Chaque jour sans tabac, ton souffle te dit merci. 🫁","Observe ton envie comme un nuage qui passe. ☁️","Tu as plus de force que tu ne le crois. ✨","Occupe tes mains : étire-toi, range, dessine. 🙌","Pense à la prochaine pierre que tu vas retirer. 🏠","Rester là, c’est déjà un acte de courage. 🌟","Une envie traversée, c’est un muscle qui se renforce. 💪","Si ça glisse un jour, ta maison reste debout. Aujourd’hui, tu peux tenir. 🏡","Respire par le nez, expire longuement. Encore une fois. 🌬️"];
 function sosPick(){const r=state.sosRecent=state.sosRecent||[],pool=SOS_MSGS.map((m,i)=>i).filter(i=>!r.includes(i)),i=pool[Math.floor(Math.random()*pool.length)];r.push(i);while(r.length>10)r.shift();save();return SOS_MSGS[i]}
 const ENC=['Une envie finit par redescendre. Respire, bois un verre d’eau, change de pièce.','Chaque cigarette évitée est un pas que tu as choisi pour toi.','Une journée difficile n’efface aucun des progrès déjà accomplis.','Tu n’as à traverser que les prochaines minutes.','Ton rythme t’appartient. Recommencer est aussi une forme de courage.'];
 let encIdx=0;
@@ -297,7 +272,6 @@ function remind(){
 $('lastLog').textContent=state.lastLog;
 $('trigger').value=state.trigger||'';
 renderHistory();checkBackup();
-P.onScene(state.scene);
 update();syncBilan(true);tickLive();
 setInterval(()=>{if(!document.hidden)tickLive()},1000);
 setTimeout(remind,3000);setInterval(remind,60000);
