@@ -84,7 +84,7 @@ details{background:#fff;border:1px solid #e3d8c3;border-radius:12px;padding:8px 
 .rwcard{margin:10px 0;padding:10px;border:1px solid #dfcfb4;border-radius:12px;background:#fff}.rwcard button{margin-right:6px}
 
 /* la scène */
-.scene{position:relative;container-type:inline-size;overflow:hidden;border-radius:18px;border:3px solid #fffaf0;box-shadow:0 10px 26px #46351d33;background:#b7d2dc;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.scene{position:relative;container-type:inline-size;overflow:hidden;border-radius:18px;border:0;outline:3px solid #fffaf0;outline-offset:-3px;box-shadow:0 10px 26px #46351d33;background:#b7d2dc;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #bg{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 #world{position:absolute;inset:0;touch-action:none}
 .obj{position:absolute;transform:translate(-50%,-100%);cursor:grab;touch-action:none;-webkit-user-drag:none;filter:drop-shadow(0 .5cqw .6cqw #1a120a55)}
@@ -146,7 +146,7 @@ details{background:#fff;border:1px solid #e3d8c3;border-radius:12px;padding:8px 
    positions en % et tailles en cqw suivent la nouvelle taille de la scène. */
 .fs-btn{position:absolute;top:10px;left:10px;z-index:2700;min-height:38px;margin:0;padding:6px 11px;border:1px solid #e8ddcc;border-radius:999px;background:rgba(255,250,240,.92);color:#5a4632;font:inherit;font-size:.85rem;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 2px 8px rgba(60,45,25,.16);touch-action:manipulation}
 .fs-btn:active{transform:translateY(1px)}
-.scene:fullscreen{width:min(100vw,calc(100vh*var(--fsr,1.25)));width:min(100vw,calc(100dvh*var(--fsr,1.25)));height:min(100vh,calc(100vw/var(--fsr,1.25)));height:min(100dvh,calc(100vw/var(--fsr,1.25)));margin:auto;border:0;border-radius:0;background:#b7d2dc}
+.scene:fullscreen,.scene:-webkit-full-screen{flex:none;max-width:100vw;max-height:100dvh;width:min(100vw,calc(100vh*var(--fsr,1.25)));width:min(100vw,calc(100dvh*var(--fsr,1.25)));height:min(100vh,calc(100vw/var(--fsr,1.25)));height:min(100dvh,calc(100vw/var(--fsr,1.25)));margin:auto;border:0;border-radius:0;background:#b7d2dc}
 .scene::backdrop{background:#2e4238}
 
 /* Écran propre sur téléphone : menu des pièces en 2 lignes (3 par ligne),
