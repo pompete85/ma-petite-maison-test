@@ -13,20 +13,20 @@ const world=$('world'), sceneEl=$('scene'), tools=$('tools');
 const byId=id=>state.items.find(o=>o.id===id);
 const inScene=s=>state.items.filter(o=>o.s===s);
 function depthScale(S,y){const t=clamp((y-S.y1)/((S.y2-S.y1)||1),0,1);return S.s0+(S.s1-S.s0)*t}
-function dims(o,k){ // largeur et hauteur en % de la scène
-  const S=SC[o.s],I=IT[o.e];
+const solidCache={}; function solidBox(I){if(solidCache[I.id])return solidCache[I.id];let b={x0:0,x1:1,y0:0,y1:1};try{const m=mask(I);let x0=I.mw,x1=-1,y0=I.mh,y1=-1;for(let y=0;y<I.mh;y++)for(let x=0;x<I.mw;x++)if(m[y*I.mw+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1>=0)b={x0:x0/I.mw,x1:(x1+1)/I.mw,y0:y0/I.mh,y1:(y1+1)/I.mh}}catch(_){}return solidCache[I.id]=b} function dims(o,k){ // largeur et hauteur en % de la scène
+  function dims(o,k){const S=SC[o.s],I=IT[o.e];
   const cm=I.by==='h'?I.cm*I.iw/I.ih:I.cm;
   const yy=o.on&&byId(o.on)&&IT[byId(o.on).e].plat?eff(o).y:o.y;
   const sc=I.t==='wall'?(S.s0+S.s1)/2:depthScale(S,yy);
   const w=cm*sc*(k??(o.k||1)), h=w*(I.ih/I.iw)*(S.bw/S.bh);
-  return {w,h};
+  const b=solidBox(I);return{w,h,sw:w*(b.x1-b.x0),sh:h*(b.y1-b.y0),b};
 }
 function perchHalf(h,o){ // demi-largeur du dessus où le CENTRE de l'objet peut se poser pour qu'il reste entièrement dessus
   const dh=dims(h),ds=dims(o),inset=IT[h.e].inset??.1;
-  return Math.max(0,dh.w/2-dh.w*inset-ds.w/2);
+  return Math.max(0,dh.sw/2-dh.sw*inset-ds.sw/2);
 }
 function eff(o){ // position réelle (un objet posé sur un meuble suit son meuble)
-  if(o.on){const h=byId(o.on);if(h&&h.s===o.s&&!h.on){const e=eff(h);if(IT[h.e].plat)return{x:e.x+(o.dx||0),y:e.y+(o.dy||0)};const d=dims(h);return{x:e.x+(o.dx||0),y:e.y-d.h*IT[h.e].surf}}o.on=null}
+  if(o.on){const h=byId(o.on);if(h&&h.s===o.s&&!h.on){const e=eff(h);if(IT[h.e].plat)return{x:e.x+(o.dx||0),y:e.y+(o.dy||0)};const d=dims(h);return{x:e.x+(o.dx||0),y:e.y-d.sh*IT[h.e].surf}}o.on=null}
   return{x:o.x,y:o.y};
 }
 function clampPos(o){ // LA seule règle : tout reste dans la pièce, rien n'est coupé
@@ -35,9 +35,9 @@ function clampPos(o){ // LA seule règle : tout reste dans la pièce, rien n'est
   for(let i=0;i<30;i++){
     const d=dims(o);
     const top=I.t==='wall'?S.wallTop:S.top;
-    const yMin=I.t==='wall'?top+d.h:(I.t==='rug'?S.y1:Math.max(S.y1,top+d.h));
+    const yMin=I.t==='wall'?top+d.sh:(I.t==='rug'?S.y1:Math.max(S.y1,top+d.sh));
     const yMax=I.t==='wall'?S.y1-1.5:S.y2;
-    if(d.w<=S.x2-S.x1&&yMin<=yMax){o.x=clamp(o.x,S.x1+d.w/2,S.x2-d.w/2);o.y=clamp(o.y,yMin,yMax);return}
+    if(d.sw<=S.x2-S.x1&&yMin<=yMax){o.x=clamp(o.x,S.x1+d.sw/2,S.x2-d.sw/2);o.y=clamp(o.y,yMin,yMax);return}
     o.k*=.95;
   }
 }
@@ -47,11 +47,11 @@ const zOf=o=>{const I=IT[o.e];if(o.e==='chandelier')return 1500;if(o.on){const h
 function place(n,o){
   const d=dims(o),e=eff(o);
   n.style.width=d.w+'%';n.style.left=e.x+'%';n.style.top=e.y+'%';n.style.zIndex=zOf(o);
-  n.style.transform='translate(-50%,-100%)'+(o.f?' scaleX(-1)':'');
+  n.style.transformOrigin='0 0';n.style.transform=(o.f?'scaleX(-1) ':'')+'translate('+(-(d.b.x0+d.b.x1)/2*100)+'%,'+(-d.b.y1*100)+'%)';
 }
 function drawAll(){
   const S=SC[cur];
-  $('bg').src='assets/bg/'+S.bg+'.webp';sceneEl.style.aspectRatio=S.bw+' / '+S.bh;
+  $('bg').src='assets/bg/'+S.bg+'.webp';sceneEl.style.aspectRatio=S.bw+' / '+S.bh;sceneEl.style.setProperty('--fsr',(S.bw/S.bh).toFixed(4));
   world.innerHTML='';
   inScene(cur).forEach(o=>{const n=document.createElement('img');n.className='obj'+(o.id===sel?' sel':'');n.src='assets/items/'+o.e+'.webp';n.alt=IT[o.e].n;n.draggable=false;n.dataset.id=o.id;world.appendChild(n);place(n,o)});
   document.querySelectorAll('#places button').forEach(b=>b.classList.toggle('on',b.dataset.s===cur));
@@ -65,7 +65,7 @@ function showTools(){
   const d=dims(o),e=eff(o);tools.hidden=false;
   const r=sceneEl.getBoundingClientRect();
   tools.style.left=clamp(e.x,12,88)+'%';
-  tools.style.top=Math.max(9,e.y-d.h-1)+'%';
+  tools.style.top=Math.max(9,e.y-d.sh-1)+'%';
   void r;
 }
 function select(id){sel=id;world.querySelectorAll('.obj').forEach(n=>n.classList.toggle('sel',n.dataset.id===id));showTools()}
@@ -298,8 +298,8 @@ drawAll();P.onScene&&P.onScene(cur);
     try{
       if(fsElement()){await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen());return}
       if(!canFs()){doux();return}
-      const r=scene.getBoundingClientRect();
-      if(r.height>0)scene.style.setProperty('--fsr',(r.width/r.height).toFixed(4));
+      const S=window.PPP&&PPP.SC&&PPP.state&&PPP.SC[PPP.state.scene];
+      if(S)scene.style.setProperty('--fsr',(S.bw/S.bh).toFixed(4));
       await (scene.requestFullscreen?scene.requestFullscreen():scene.webkitRequestFullscreen());
     }catch(_){doux()}
   });
