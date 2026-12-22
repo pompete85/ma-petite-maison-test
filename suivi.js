@@ -188,7 +188,7 @@ const sosMsg=()=>{$('sosMsg').textContent=sosPick()};
 function sosTick(){const e=Date.now()-t0,left=Math.max(0,DUR-Math.floor(e/1000));$('sosTime').textContent=Math.floor(left/60)+':'+p2(left%60);$('sosBreath').textContent=Math.floor(e/4000)%2?'Expire…':'Inspire…';if(!left&&iv){$('sosMsg').textContent='Dix minutes sont passées : l’envie est sûrement retombée. Bravo d’être resté.';clearInterval(iv);iv=0}}
 function openSOS(){t0=Date.now();ov.hidden=false;document.body.style.overflow='hidden';sosMsg();sosTick();clearInterval(iv);clearInterval(mv);iv=setInterval(sosTick,500);mv=setInterval(()=>{if(iv)sosMsg()},20000);$('sosDone').focus()}
 function closeSOS(){ov.hidden=true;document.body.style.overflow='';clearInterval(iv);clearInterval(mv);iv=0}
-['sosFloat','v30sos','heroSos'].forEach(id=>$(id).addEventListener('click',openSOS));
+['heroSos'].forEach(id=>$(id).addEventListener('click',openSOS));
 $('sosClose').addEventListener('click',closeSOS);
 $('sosDone').addEventListener('click',()=>{closeSOS();$('btnEnvie').click()});
 $('sosSmoked').addEventListener('click',()=>{closeSOS();$('btnCig').click()});
@@ -229,14 +229,6 @@ function openSetup(){
 }
 $('v30setup').addEventListener('click',openSetup);
 
-/* ---------- rappel de sauvegarde ---------- */
-const BK='pierreApresPierreBackup',DAY=864e5;
-const rb=()=>{try{return JSON.parse(localStorage.getItem(BK))||{}}catch(e){return{}}},wb=o=>{try{localStorage.setItem(BK,JSON.stringify(o))}catch(e){}};
-function checkBackup(){const n=$('v34backup'),b=rb(),now=Date.now();if(!b.first){b.first=now;wb(b)}const ref=Math.max(b.last||0,b.first);n.hidden=!(now-ref>7*DAY&&now>(b.snooze||0))}
-P.afterExport=checkBackup;
-$('v34save').addEventListener('click',()=>P.exportData());
-$('v34later').addEventListener('click',()=>{const b=rb();b.snooze=Date.now()+2*DAY;wb(b);checkBackup()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkBackup()});
 
 /* ---------- récompenses dans la vraie vie ---------- */
 function rwRender(){
