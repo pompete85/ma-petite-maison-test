@@ -151,7 +151,7 @@ details{background:#fff;border:1px solid #e3d8c3;border-radius:12px;padding:8px 
 
 /* Écran propre sur téléphone : menu des pièces en 2 lignes (3 par ligne),
    bouton Plein écran discret en bas à droite de l'image, loin des économies. */
-.fs-btn{top:auto;left:auto;bottom:8px;right:8px;z-index:30;min-height:34px;padding:5px 9px;font-size:.74rem;opacity:.88}
+.fs-btn{top:auto;left:auto;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));max-width:calc(100% - 16px);z-index:30;min-height:34px;padding:5px 9px;font-size:.74rem;opacity:.88}
 @media(max-width:640px){
   .places{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .places button{min-height:42px;padding:9px 4px;font-size:.86rem;white-space:nowrap}
