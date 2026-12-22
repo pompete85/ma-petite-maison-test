@@ -8,7 +8,7 @@ h1{font-size:clamp(1.25rem,3vw,2rem);margin:0}h2,h3{margin:0 0 9px}p{margin:5px 
 main{max-width:1000px;margin:auto;padding:16px}
 .hero,.card{background:#fffaf0;border:1px solid #dfcfb4;border-radius:14px;padding:15px;line-height:1.5}
 .hero{margin:14px 0}.hero strong{color:#58764e}
-.welcome .bigemoji{font-size:1.6rem} .pill.sos-top{background:#b3261e;color:#fff;border:0;cursor:pointer;font:inherit;font-weight:800;min-height:44px} .pill.sos-top:hover{background:#8f1d17} .welcome .btnrow{flex-wrap:nowrap} .welcome .v30-btn{flex:1 1 0;min-width:0;font-size:clamp(.72rem,3.6vw,.9rem);padding:12px 6px;white-space:nowrap;min-height:48px}
+.welcome .bigemoji{font-size:1.6rem} .pill-pair{display:inline-flex;gap:8px;flex-wrap:nowrap;align-items:center}.pill-pair .pill{padding:9px 10px;white-space:nowrap}.pill.sos-top{background:#b3261e;color:#fff;border:0;cursor:pointer;font:inherit;font-weight:800;min-height:44px} .pill.sos-top:hover{background:#8f1d17} .welcome .btnrow{flex-wrap:nowrap} .welcome .v30-btn{flex:1 1 0;min-width:0;font-size:clamp(.72rem,3.6vw,.9rem);padding:12px 6px;white-space:nowrap;min-height:48px}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .progress{height:10px;background:#e8dfd0;border-radius:99px;overflow:hidden;margin:10px 0}
 .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#91b47b,#e5bd72);transition:width .35s}
