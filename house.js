@@ -13,13 +13,13 @@ const world=$('world'), sceneEl=$('scene'), tools=$('tools');
 const byId=id=>state.items.find(o=>o.id===id);
 const inScene=s=>state.items.filter(o=>o.s===s);
 function depthScale(S,y){const t=clamp((y-S.y1)/((S.y2-S.y1)||1),0,1);return S.s0+(S.s1-S.s0)*t}
-const solidCache={}; function solidBox(I){if(solidCache[I.id])return solidCache[I.id];let b={x0:0,x1:1,y0:0,y1:1};try{const m=mask(I);let x0=I.mw,x1=-1,y0=I.mh,y1=-1;for(let y=0;y<I.mh;y++)for(let x=0;x<I.mw;x++)if(m[y*I.mw+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1>=0)b={x0:x0/I.mw,x1:(x1+1)/I.mw,y0:y0/I.mh,y1:(y1+1)/I.mh}}catch(_){}return solidCache[I.id]=b} function dims(o,k){ // largeur et hauteur en % de la scène
+const solidCache={}; function solidBox(I,key){key=key||I.nom;if(solidCache[key])return solidCache[key];let b={x0:0,x1:1,y0:0,y1:1};try{const m=mask(I);let x0=I.mw,x1=-1,y0=I.mh,y1=-1;for(let y=0;y<I.mh;y++)for(let x=0;x<I.mw;x++)if(m[y*I.mw+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1>=0)b={x0:x0/I.mw,x1:(x1+1)/I.mw,y0:y0/I.mh,y1:(y1+1)/I.mh}}catch(_){}return solidCache[key]=b} // largeur et hauteur en % de la scène
   function dims(o,k){const S=SC[o.s],I=IT[o.e];
   const cm=I.by==='h'?I.cm*I.iw/I.ih:I.cm;
   const yy=o.on&&byId(o.on)&&IT[byId(o.on).e].plat?eff(o).y:o.y;
   const sc=I.t==='wall'?(S.s0+S.s1)/2:depthScale(S,yy);
   const w=cm*sc*(k??(o.k||1)), h=w*(I.ih/I.iw)*(S.bw/S.bh);
-  const b=solidBox(I);return{w,h,sw:w*(b.x1-b.x0),sh:h*(b.y1-b.y0),b};
+  const b=solidBox(I,o.e);return{w,h,sw:w*(b.x1-b.x0),sh:h*(b.y1-b.y0),b};
 }
 function perchHalf(h,o){ // demi-largeur du dessus où le CENTRE de l'objet peut se poser pour qu'il reste entièrement dessus
   const dh=dims(h),ds=dims(o),inset=IT[h.e].inset??.1;
@@ -207,7 +207,7 @@ tools.addEventListener('click',e=>{
 
 /* ---------- toucher seulement ce qui est visible (pas le vide autour d'un parasol) ---------- */
 const maskCache={};
-function mask(I){if(!maskCache[I.id]){const bin=atob(I.mb),bits=new Uint8Array(I.mw*I.mh);for(let k=0;k<bits.length;k++)bits[k]=(bin.charCodeAt(k>>3)>>(7-(k&7)))&1;maskCache[I.id]=bits}return maskCache[I.id]}
+function mask(I){if(!maskCache[I.nom]){const bin=atob(I.mb),bits=new Uint8Array(I.mw*I.mh);for(let k=0;k<bits.length;k++)bits[k]=(bin.charCodeAt(k>>3)>>(7-(k&7)))&1;maskCache[I.nom]=bits}return maskCache[I.nom]}
 function solidAt(n,x,y){
   const o=byId(n.dataset.id),I=o&&IT[o.e];if(!I||!I.mb)return !!o;
   const r=n.getBoundingClientRect();let u=(x-r.left)/r.width;const v=(y-r.top)/r.height;if(o.f)u=1-u;
