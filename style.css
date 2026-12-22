@@ -86,8 +86,8 @@ details{background:#fff;border:1px solid #e3d8c3;border-radius:12px;padding:8px 
 /* la scène */
 .scene{position:relative;container-type:inline-size;overflow:hidden;border-radius:18px;border:0;outline:3px solid #fffaf0;outline-offset:-3px;box-shadow:0 10px 26px #46351d33;background:#b7d2dc;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #bg{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-#world{position:absolute;inset:0;touch-action:none}
-.obj{position:absolute;transform:translate(-50%,-100%);cursor:grab;touch-action:none;-webkit-user-drag:none;filter:drop-shadow(0 .5cqw .6cqw #1a120a55)}
+#world{position:absolute;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.obj{position:absolute;transform:translate(-50%,-100%);cursor:grab;touch-action:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;filter:drop-shadow(0 .5cqw .6cqw #1a120a55)}
 .obj.sel{filter:drop-shadow(0 0 .35cqw #fff) drop-shadow(0 .5cqw .6cqw #1a120a66)}
 .obj.dragging{cursor:grabbing;filter:drop-shadow(0 1.2cqw 1.2cqw #0008) brightness(1.05)}
 .overlay{position:absolute;inset:0;pointer-events:none;z-index:1500}.overlay[hidden]{display:none}
