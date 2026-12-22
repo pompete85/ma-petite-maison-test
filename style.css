@@ -148,3 +148,12 @@ details{background:#fff;border:1px solid #e3d8c3;border-radius:12px;padding:8px 
 .fs-btn:active{transform:translateY(1px)}
 .scene:fullscreen{width:min(100vw,calc(100vh*var(--fsr,1.25)));width:min(100vw,calc(100dvh*var(--fsr,1.25)));height:min(100vh,calc(100vw/var(--fsr,1.25)));height:min(100dvh,calc(100vw/var(--fsr,1.25)));margin:auto;border:0;border-radius:0;background:#b7d2dc}
 .scene::backdrop{background:#2e4238}
+
+/* Écran propre sur téléphone : menu des pièces en 2 lignes (3 par ligne),
+   bouton Plein écran discret en bas à droite de l'image, loin des économies. */
+.fs-btn{top:auto;left:auto;bottom:8px;right:8px;z-index:30;min-height:34px;padding:5px 9px;font-size:.74rem;opacity:.88}
+@media(max-width:640px){
+  .places{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .places button{min-height:42px;padding:9px 4px;font-size:.86rem;white-space:nowrap}
+  .places button.active{font-weight:800;box-shadow:0 2px 8px rgba(76,106,67,.35)}
+}
