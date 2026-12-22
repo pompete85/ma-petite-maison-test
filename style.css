@@ -188,3 +188,11 @@ header .pill.donate{background:#f7e3c2;border-color:#c98a4b;color:#5b3d20}
 header .pill.donate:hover{background:#f1d2a8}
 header .pill.sos-top{background:#b3261e;color:#fff;box-shadow:inset 0 0 0 1px #8f1d17,0 2px 6px #8f1d1740}
 header .pill.sos-top:hover{background:#8f1d17}
+
+/* Menus déroulants fermés par défaut (compteur, bilan du soir, récompenses) : titre bien visible, facile à toucher. */
+.fold>summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h3{margin:0;flex:1}
+.fold>summary::after{content:"▾";flex:none;font-size:1.25rem;line-height:1;color:#7a8b6f;transition:transform .2s}
+.fold[open]>summary::after{transform:rotate(180deg)}
+.fold[open]>summary{margin-bottom:10px}
