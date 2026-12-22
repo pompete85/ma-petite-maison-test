@@ -157,3 +157,24 @@ details{background:#fff;border:1px solid #e3d8c3;border-radius:12px;padding:8px 
   .places button{min-height:42px;padding:9px 4px;font-size:.86rem;white-space:nowrap}
   .places button.active{font-weight:800;box-shadow:0 2px 8px rgba(76,106,67,.35)}
 }
+
+
+/* En-tête téléphone sur 2 lignes : Jour + économies, puis temps écoulé +
+   Soutenir le projet + SOS envie. Répartition choisie pour garder une
+   écriture lisible (les trois pastilles d'info sur une seule ligne
+   forceraient un texte trop petit). Le titre est masqué sur téléphone
+   pour tenir en 2 lignes ; il reste visible sur écran plus large. */
+@media(max-width:600px){
+  header{padding:6px 8px;gap:0}
+  header>div:first-child{display:none}
+  .pills{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;width:100%;flex:1 1 100%}
+  .pills>.pill{display:flex;align-items:center;justify-content:center;min-width:0;padding:6px 8px;font-size:clamp(.72rem,3.6vw,.84rem);line-height:1.15;white-space:nowrap}
+  .pills>.pill:nth-child(1){grid-column:1;grid-row:1}
+  .pills>.pill:nth-child(2){grid-column:2/-1;grid-row:1}
+  #sincePill{grid-column:1;grid-row:2}
+  .pill-pair{grid-column:2/-1;grid-row:2;display:flex;gap:5px;min-width:0}
+  .pill-pair .pill{flex:1 1 auto;min-height:42px;padding:6px 7px}
+  .pill.sos-top{font-weight:800}
+}
+@media(max-width:600px){.pill-pair .pill{display:flex;align-items:center;justify-content:center;min-width:0;font-size:clamp(.72rem,3.6vw,.84rem);line-height:1.15;white-space:nowrap}}
+
