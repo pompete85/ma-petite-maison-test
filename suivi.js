@@ -1,4 +1,4 @@
-/* Ma petite maison — suivi : compteur en direct, bilan du soir, SOS, récompenses, sauvegarde. */
+/* Ma petite maison — suivi : compteur en direct, bilan du soir, SOS, petits plaisirs réels, sauvegarde. */
 (()=>{
 'use strict';
 const P=window.PPP,$=P.$,state=P.state,toast=m=>P.toast(m),money=P.money,p2=P.p2,today=P.today,save=()=>P.save();
@@ -239,7 +239,7 @@ function rwRender(){
     if(!r.done){
       const p=document.createElement('div');p.className='progress';const sp=document.createElement('span');sp.style.width=Math.min(100,Math.max(0,b/r.c*100))+'%';p.appendChild(sp);d.appendChild(p);
       const m=document.createElement('p');m.className='tiny';m.textContent=b>=r.c?'Tu as assez d’économies : tu peux te l’offrir ! 🎉':'Il te manque '+money(r.c-b)+' €.';d.appendChild(m);
-      const g=document.createElement('button');g.type='button';g.className='ghost';g.textContent=b>=r.c?'🎉 Je me l’offre':'Pas encore';g.disabled=b<r.c;g.onclick=()=>{r.done=true;toast('Bravo, profite bien de ta récompense ! 🎉');update()};d.appendChild(g);
+      const g=document.createElement('button');g.type='button';g.className='ghost';g.textContent=b>=r.c?'🎉 Je me l’offre':'Pas encore';g.disabled=b<r.c;g.onclick=()=>{r.done=true;toast('Bravo, profite bien de ton petit plaisir ! 🎉');update()};d.appendChild(g);
       const x=document.createElement('button');x.type='button';x.className='ghost';x.textContent='🗑️';x.setAttribute('aria-label','Supprimer');x.onclick=()=>{state.rewards.splice(i,1);update()};d.appendChild(x);
     }
     L.appendChild(d);
@@ -247,7 +247,7 @@ function rwRender(){
 }
 $('rwAdd').addEventListener('click',()=>{
   const n=$('rwName').value.trim(),c=Math.round(+$('rwPrice').value||0);
-  if(!n||c<1){toast('Écris ta récompense et son prix.');return}
+  if(!n||c<1){toast('Écris ton petit plaisir et son prix.');return}
   state.rewards.push({n:n.slice(0,40),c,done:false});$('rwName').value='';$('rwPrice').value='';update();
 });
 
