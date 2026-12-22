@@ -263,7 +263,7 @@ function remind(){
 /* ---------- démarrage ---------- */
 $('lastLog').textContent=state.lastLog;
 $('trigger').value=state.trigger||'';
-renderHistory();checkBackup();
+renderHistory();
 update();syncBilan(true);tickLive();
 setInterval(()=>{if(!document.hidden)tickLive()},1000);
 setTimeout(remind,3000);setInterval(remind,60000);
