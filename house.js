@@ -282,14 +282,14 @@ drawAll();P.onScene&&P.onScene(cur);
    Un second toucher sur le bouton, ou le geste système, sort du plein écran.
    Quand l'API n'est pas permise (notamment iPhone Safari), message doux, sans erreur. */
 (()=>{
-  const scene=document.getElementById('scene'),btn=document.getElementById('fsBtn');
+  const scene=document.getElementById('scene'),btn=document.getElementById('fsBtn');const wrap=(scene&&scene.closest('.stagewrap'))||scene;/* plein écran sur le conteneur, pas sur la scène : le navigateur force l'élément :fullscreen à 100% x 100%, la scène garde donc son ratio dedans (voir style.css) */
   if(!scene||!btn)return;
   const fsElement=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
-  const canFs=()=>!!((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&(scene.requestFullscreen||scene.webkitRequestFullscreen));
+  const canFs=()=>!!((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&(wrap.requestFullscreen||wrap.webkitRequestFullscreen));
   const doux=()=>{const m='Sur cet appareil, le plein écran n’est pas permis ici. Ajoute « Ma petite maison » à ton écran d’accueil pour la voir en grand, sans les barres du navigateur. 💛';
     if(window.PPP&&PPP.toast)PPP.toast(m);
     else{const t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),5200)}}};
-  const sync=()=>{const fs=fsElement()===scene;
+  const sync=()=>{const fs=(fsElement()===wrap||fsElement()===scene);
     btn.textContent=fs?'⛶ Quitter le plein écran':'⛶ Plein écran';
     btn.setAttribute('aria-label',fs?'Quitter le plein écran':'Mettre la maison en plein écran');};
   btn.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -299,8 +299,8 @@ drawAll();P.onScene&&P.onScene(cur);
       if(fsElement()){await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen());return}
       if(!canFs()){doux();return}
       const S=window.PPP&&PPP.SC&&PPP.state&&PPP.SC[PPP.state.scene];
-      if(S)scene.style.setProperty('--fsr',(S.bw/S.bh).toFixed(4));
-      await (scene.requestFullscreen?scene.requestFullscreen():scene.webkitRequestFullscreen());
+      if(S){scene.style.setProperty('--fsr',(S.bw/S.bh).toFixed(4));wrap.style.setProperty('--fsr',(S.bw/S.bh).toFixed(4));}
+      await (wrap.requestFullscreen?wrap.requestFullscreen():wrap.webkitRequestFullscreen());
     }catch(_){doux()}
   });
   document.addEventListener('fullscreenchange',sync);
