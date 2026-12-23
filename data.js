@@ -738,17 +738,32 @@ window.ITEMS=[
 {
 "id": "greenhouseSmall",
 "n": "Petite serre",
-"c": 80,
+"c": 200,
 "g": "jardin",
 "cm": 220,
 "by": "w",
 "t": "floor",
 "surf": 0,
-"iw": 279,
-"ih": 196,
-"mw": 40,
-"mh": 28,
-"mb": "B/4AAAAP//+AAA/////wH/////g//////H/////8//////7//////////////////////////////////////////////////////////////////////////////////////z//////A/////4Af////AAH///4AAB///AAAA//wAAAAP+AAAAADwA="
+"iw": 520,
+"ih": 455,
+"mw": 52,
+"mh": 46,
+"mb": "AAAAAAAAAAAAwAAAAAAAAAwAAAAAAMAAAAAAAAA/AAAAAAD8DwAAAADw/wMAAADA//8AAAAA//8/AAAA+P//BwAAwP///wAAAP7//x8AAPD///8DAMD///9/AAD+////DwDw/////wGA/////z8A+P////8HAP////8/APD/////AwD/////PwDw/////wMA/////z8A8P////8DAP////8/APD/////AwD/////PwDw/////wMA/////z8A8P////8DAP////8/APD/////AwD/////PwDw/////wNA/////z8A/P////8DwP////9/AP//////D+D//////4D//////x/+///////n//////9/8P//////A/z/////BwD4////AAAAAAAAAAA="
+},
+{
+"id": "gardenPool",
+"n": "Piscine",
+"c": 500,
+"g": "jardin",
+"cm": 300,
+"by": "w",
+"t": "floor",
+"surf": 0,
+"iw": 520,
+"ih": 246,
+"mw": 52,
+"mh": 25,
+"mb": "AAAAAAAAAOABAADgAAA/AAAAHwDwBwAA/AEA/////x8A8P////8BAP////8fAPD/////A4D/////PwD4/////wfA/////38A/v////8P8P//////gf//////H/j//////4P//////z/8///////D//////9//P//////5///////f/7//////8f//////3/I/oH42dgAAAAAAAAAAAAAAAAAAA=="
 },
 {
 "id": "stringLights",
