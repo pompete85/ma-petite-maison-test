@@ -43,7 +43,7 @@ def process(src,out):
     canvas=canvas.resize((max(1,round(canvas.width*scale)),max(1,round(canvas.height*scale))),Image.LANCZOS)
     canvas.save(out,'WEBP',quality=88,method=6)
     W,H=canvas.size
-    mw=max(8,round(48*W/520)); mh=max(8,round(48*H/520))
+    mw=max(8,round(W/10)); mh=max(8,round(H/10))
     small=canvas.getchannel('A').resize((mw,mh),Image.LANCZOS)
     bits=bytearray((mw*mh+7)//8)
     sp=small.load()
@@ -54,25 +54,43 @@ def process(src,out):
     print(out,W,H,mw,mh)
     return W,H,mw,mh,base64.b64encode(bytes(bits)).decode()
 
-sw,sh,smw,smh,smb=process(SERRE,'assets/greenhouseSmall.webp')
-pw,ph,pmw,pmh,pmb=process(PISCINE,'assets/gardenPool.webp')
+def obj(i,n,c,cm,img,d):
+    W,H,mw,mh,mb=d
+    return ('  {\n'
+      f'    "id": "{i}",\n'
+      f'    "n": "{n}",\n'
+      f'    "c": {c},\n'
+      '    "g": "jardin",\n'
+      f'    "cm": {cm},\n'
+      '    "by": "w",\n'
+      '    "t": "floor",\n'
+      '    "surf": 0,\n'
+      f'    "img": "{img}",\n'
+      f'    "iw": {W},\n'
+      f'    "ih": {H},\n'
+      f'    "mw": {mw},\n'
+      f'    "mh": {mh},\n'
+      f'    "mb": "{mb}"\n'
+      '  },\n')
+
+serre=process(SERRE,'assets/items/greenhouseSmall.webp')
+piscine=process(PISCINE,'assets/items/gardenPool.webp')
 
 data=open('data.js',encoding='utf-8').read()
 assert 'gardenPool' not in data
-pat=re.compile(r"(\{id:'greenhouseSmall',n:'Petite serre',c:)\d+(,g:'jardin',t:'sol',cm:220,img:'assets/greenhouseSmall\.webp',iw:)\d+(,ih:)\d+(,mw:)\d+(,mh:)\d+(,mb:')[^']+('\},)")
-new_line="{id:'greenhouseSmall',n:'Petite serre',c:200,g:'jardin',t:'sol',cm:220,img:'assets/greenhouseSmall.webp',iw:%d,ih:%d,mw:%d,mh:%d,mb:'%s'},"%(sw,sh,smw,smh,smb)
-pool_line="\n{id:'gardenPool',n:'Piscine',c:500,g:'jardin',t:'sol',cm:300,img:'assets/gardenPool.webp',iw:%d,ih:%d,mw:%d,mh:%d,mb:'%s'},"%(pw,ph,pmw,pmh,pmb)
-data,n=pat.subn(lambda m:new_line+pool_line,data)
+pat=re.compile(r'  \{\n    "id": "greenhouseSmall",.*?\n  \},\n',re.S)
+repl=obj('greenhouseSmall','Petite serre',200,220,'assets/items/greenhouseSmall.webp',serre)+obj('gardenPool','Piscine',500,300,'assets/items/gardenPool.webp',piscine)
+data,n=pat.subn(lambda m:repl,data)
 assert n==1,n
 open('data.js','w',encoding='utf-8').write(data)
 
 swjs=open('service-worker.js',encoding='utf-8').read()
-assert "'ma-petite-maison-v128'" in swjs
+assert 'ma-petite-maison-v128' in swjs
 assert 'gardenPool' not in swjs
-swjs=swjs.replace("'ma-petite-maison-v128'","'ma-petite-maison-v129'",1)
-old="'./assets/greenhouseSmall.webp',"
+swjs=swjs.replace('ma-petite-maison-v128','ma-petite-maison-v129',1)
+old='"./assets/items/greenhouseSmall.webp"'
 assert swjs.count(old)==1
-swjs=swjs.replace(old,old+"\n'./assets/gardenPool.webp',",1)
+swjs=swjs.replace(old,old+', "./assets/items/gardenPool.webp"',1)
 open('service-worker.js','w',encoding='utf-8').write(swjs)
 
 for f in (SERRE,PISCINE,'_serre_piscine.py','.github/workflows/serre-piscine.yml'):
