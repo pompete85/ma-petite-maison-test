@@ -1,0 +1,80 @@
+name: Petit chat de bienvenue
+on:
+  push:
+    paths:
+      - '.github/workflows/petit-chat.yml'
+permissions:
+  contents: write
+jobs:
+  chat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Détourer le chat et appliquer les modifications
+        run: |
+          pip install -q pillow "rembg[cpu]"
+          python3 << 'PY'
+          import base64, os, re
+          from PIL import Image
+          from rembg import remove, new_session
+          SRC='assets/items/media-generation-petit-chat-de-bienvenue-pour-u-0-380732e3-e79a-4618-94be-31a1f37547d1.webp'
+          im=Image.open(SRC).convert('RGB')
+          print('source', im.size)
+          out=remove(im, session=new_session('u2net'))
+          if out.mode!='RGBA': out=out.convert('RGBA')
+          a=out.getchannel('A').point(lambda v: 0 if v<14 else v)
+          out.putalpha(a)
+          bbox=a.point(lambda v: 255 if v>24 else 0).getbbox()
+          print('bbox', bbox)
+          assert bbox
+          out=out.crop(bbox)
+          scale=484/max(out.size)
+          nw=max(1,round(out.width*scale)); nh=max(1,round(out.height*scale))
+          out=out.resize((nw,nh), Image.LANCZOS)
+          canvas=Image.new('RGBA',(nw+36,nh+36),(0,0,0,0))
+          canvas.alpha_composite(out,(18,18))
+          iw,ih=canvas.size
+          canvas.save('assets/items/welcomeCat.webp','WEBP',quality=90,method=6)
+          print('welcomeCat',iw,ih,os.path.getsize('assets/items/welcomeCat.webp'))
+          mw=40; mh=max(1,round(mw*ih/iw))
+          alpha=canvas.getchannel('A')
+          bits=bytearray((mw*mh+7)//8)
+          for y in range(mh):
+              for x in range(mw):
+                  cell=alpha.crop((x*iw//mw,y*ih//mh,(x+1)*iw//mw,(y+1)*ih//mh))
+                  vals=list(cell.getdata())
+                  if vals and sum(vals)/len(vals)>26:
+                      i=y*mw+x; bits[i//8]|=1<<(7-i%8)
+          mb=base64.b64encode(bytes(bits)).decode()
+          def edit(path,pairs):
+              s=open(path,encoding='utf-8').read()
+              for old,new in pairs:
+                  assert s.count(old)==1,(path,old,s.count(old))
+                  s=s.replace(old,new)
+              open(path,'w',encoding='utf-8').write(s)
+          item="{id:'welcomeCat',n:'Petit chat',c:0,g:'maison',cm:38,by:'h',t:'small',surf:0,iw:%d,ih:%d,mw:%d,mh:%d,mb:'%s'}"%(iw,ih,mw,mh,mb)
+          edit('data.js',[("}];window.SCENES=","},"+item+"];window.SCENES=")])
+          edit('core.js',[
+           ("r19:'',r21:''}","r19:'',r21:'',chat:''}"),
+           ("'r19','r21']","'r19','r21','chat']"),
+           ("function apply(d){state=normalize(d);","function apply(d){state=normalize(d);P.hadSave=true;"),
+           ("const s=normalize(d);s.format='V6';","const s=normalize(d);s.format='V6';if(!s.chat){const cur=parse(old);if(cur&&cur.chat)s.chat=cur.chat;}"),
+           ("try{localStorage.setItem(P.KEY,c);location.reload();}","try{let v=c;const b=parse(c),cur=parse(localStorage.getItem(P.KEY));if(b&&!b.chat&&cur&&cur.chat){b.chat=cur.chat;v=JSON.stringify(b);}localStorage.setItem(P.KEY,v);location.reload();}"),
+          ])
+          gift='''try{if(!P.blocked&&state.chat!=='recu'){const deja=state.items.some(o=>o.e==='welcomeCat');if(!deja){const sc=(window.SCENES&&window.SCENES[state.scene])?state.scene:'salon';state.items.push({id:uid(),e:'welcomeCat',s:sc,x:50,y:90,k:1,f:0,on:null});}state.chat='recu';save();if(typeof renderAll==='function')renderAll();const msg=P.hadSave?'Un petit cadeau pour toi ❤️ Voici ton petit chat de bienvenue. Pose-le où tu veux dans ta maison.':'Bienvenue chez toi ❤️ Voici ton petit chat, pose-le où tu veux dans ta maison.';const card=document.createElement('div');card.id='welcomeCatCard';card.setAttribute('role','dialog');card.setAttribute('aria-label','Petit chat de bienvenue');card.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;max-width:min(340px,calc(100vw - 32px));background:#fffaf0;color:#5b4636;border:2px solid #a8bfa5;border-radius:18px;padding:14px 42px 14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:16px;line-height:1.45;text-align:center';card.textContent=msg;const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Fermer');close.style.cssText='position:absolute;top:4px;right:8px;border:0;background:transparent;color:#5b4636;font-size:26px;line-height:1;padding:6px;cursor:pointer';close.addEventListener('click',()=>card.remove());card.appendChild(close);document.body.appendChild(card);}}catch(e){}\n'''
+          edit('suivi.js',[("$('trigger').value=state.trigger||'';\nrenderHistory();","$('trigger').value=state.trigger||'';\n"+gift+"renderHistory();")])
+          edit('service-worker.js',[
+           ("ma-petite-maison-v129","ma-petite-maison-v130"),
+           ("'assets/items/gardenPool.webp',","'assets/items/gardenPool.webp',\n'assets/items/welcomeCat.webp',"),
+          ])
+          print('OK',iw,ih,mw,mh)
+          PY
+          node --check core.js && node --check suivi.js && node --check data.js && node --check service-worker.js
+      - name: Valider
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q "assets/items/media-generation-petit-chat-de-bienvenue-pour-u-0-380732e3-e79a-4618-94be-31a1f37547d1.webp" .github/workflows/petit-chat.yml
+          git add -A
+          git commit -m "Ajouter le petit chat de bienvenue gratuit"
+          git push
