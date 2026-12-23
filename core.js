@@ -16,9 +16,9 @@ P.money=n=>Number(n||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumF
 let tt=0;P.toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),4200)};
 
 /* ---------- état ---------- */
-const DEFAULT=()=>({format:'V6',items:[],gone:[],start:'',perDay:20,perPack:20,price:12,log:{},daily:{},events:[],rewards:[],smoked:0,cravings:0,trigger:'',lastLog:'',scene:'dehors',kit:false,kits:{noel:false,nouvelan:false},sosRecent:[],r19:'',r21:''});
+const DEFAULT=()=>({format:'V6',items:[],gone:[],start:'',perDay:20,perPack:20,price:12,log:{},daily:{},events:[],rewards:[],smoked:0,cravings:0,trigger:'',lastLog:'',scene:'dehors',kit:false,kits:{noel:false,nouvelan:false},sosRecent:[],r19:'',r21:'',chat:''});
 const state=P.state=DEFAULT();
-const KEEP=['start','perDay','perPack','price','log','daily','events','gone','rewards','smoked','cravings','trigger','lastLog','scene','kit','kits','sosRecent','r19','r21'];
+const KEEP=['start','perDay','perPack','price','log','daily','events','gone','rewards','smoked','cravings','trigger','lastLog','scene','kit','kits','sosRecent','r19','r21','chat'];
 
 function validSaveData(d){
   return !!d&&typeof d==='object'&&!Array.isArray(d)
@@ -49,7 +49,7 @@ function normalize(d){ // d peut venir de la V6, de la V88 ou de la V27 (même f
   return s;
 }
 P.normalize=normalize;
-function apply(d){const s=normalize(d);Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,s)}
+function apply(d){const s=normalize(d);P.hadSave=true;Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,s)}
 
 /* ---------- sauvegarde ---------- */
 P.blocked=false;P.recovered=false;P.migrated=false;
@@ -98,7 +98,7 @@ P.importFile=file=>{
       const d=JSON.parse(r.result);
       if(!validSaveData(d)||!Array.isArray(d.items)||typeof d.log!=='object'||!d.log)throw 0;
       const old=localStorage.getItem(P.KEY);if(parse(old))keepBackup(old);
-      const s=normalize(d);s.format='V6';
+      const s=normalize(d);s.format='V6';if(!s.chat){const cur=parse(old);if(cur&&cur.chat)s.chat=cur.chat;}
       if(s.oldItems){s.items=[];}
       localStorage.setItem(P.KEY,JSON.stringify(Object.assign(s,{oldItems:s.oldItems})));
       if(!parse(localStorage.getItem(P.KEY)))throw 0;
