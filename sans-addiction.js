@@ -16,7 +16,7 @@ const bar=document.getElementById('v30bar'); if(!bar||document.getElementById('s
 const div=document.createElement('div'); div.id='saCard'; div.className='bar';
 div.style.cssText='margin-top:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.75)';
 const ligne=(emoji,nom,c)=>{ const d=jours(c),e=eco(c); return '<p style="margin:6px 0">'+emoji+' <b>'+nom+'</b> — '+(d==null?'à ton rythme, quand tu veux.':'jour '+(d+1)+(e!=null?' · '+eur(e)+' gardés':''))+'</p>'; };
-const tabac={start:state.startDate,perDay:state.perDay,price:state.price};
+const tabac={start:state.start,perDay:state.perDay,price:state.price};
 div.innerHTML='<h3 style="margin:0 0 4px">🌿 Mes compteurs doux</h3>'
 +ligne('🚭','Tabac',tabac)+ligne('💨','Vapotage',state.counters.vapotage)+ligne('🍷','Alcool',state.counters.alcool)
 +'<p style="margin:8px 0 4px">Une oreille douce, sans jugement :</p>'
