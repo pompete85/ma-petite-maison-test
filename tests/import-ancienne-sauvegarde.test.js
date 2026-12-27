@@ -2,8 +2,8 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 const root=path.join(__dirname,'..');
 const store={};
-const ctx={console,setTimeout,clearTimeout,structuredClone,location:{reload(){}},navigator:{},document:{getElementById:()=>null,createElement:()=>({style:{},classList:{add(){},remove(){}},appendChild(){},querySelectorAll:()=>[],querySelector:()=>null}),body:{appendChild(){}}},localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>{store[k]=String(v);},removeItem:k=>{delete store[k];}}};
-ctx.window=ctx; ctx.globalThis=ctx; vm.createContext(ctx);
+const ctx={console,setTimeout,clearTimeout,structuredClone,location:{reload(){}},navigator:{},document:{addEventListener(){},getElementById:()=>null,createElement:()=>({style:{},classList:{add(){},remove(){}},appendChild(){},querySelectorAll:()=>[],querySelector:()=>null}),body:{appendChild(){}}},localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>{store[k]=String(v);},removeItem:k=>{delete store[k];}}};
+ctx.addEventListener=()=>{};ctx.matchMedia=()=>({matches:false,addEventListener(){}});ctx.window=ctx; ctx.globalThis=ctx; vm.createContext(ctx);
 for(const f of ['data.js','core.js','sans-addiction.js']) vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
 const P=ctx.PPP; assert(P,'PPP manquant');
 const ITEMS=vm.runInContext('ITEMS',ctx);
