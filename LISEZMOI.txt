@@ -17,6 +17,6 @@ Un testeur qui ouvre la nouvelle adresse sur le même appareil retrouve sa progr
 pierres, récompenses, meubles). L'ancienne version n'est jamais modifiée.
 
 RÉGLAGES (fichier data.js, tout en bas)
-- kitPrice : prix affiché du kit de Noël (doit être le même que sur ton bouton PayPal)
+- kitPrice : prix affiché du kit d’hiver (doit être le même que sur ton bouton PayPal)
 - kitButtonId : identifiant du bouton PayPal du kit
 - donateUrl : lien du bouton « Soutenir le projet »

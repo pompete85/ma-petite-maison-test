@@ -858,9 +858,9 @@ window.ITEMS=[
 },
 {
 "id": "noelCouronne",
-"n": "Couronne de Noël",
+"n": "Couronne d’hiver",
 "c": 12,
-"g": "noel",
+"g": "hiver",
 "cm": 45,
 "by": "w",
 "t": "wall",
@@ -876,7 +876,7 @@ window.ITEMS=[
 "id": "noelGuirlande",
 "n": "Guirlande de sapin",
 "c": 15,
-"g": "noel",
+"g": "hiver",
 "cm": 170,
 "by": "w",
 "t": "wall",
@@ -890,9 +890,9 @@ window.ITEMS=[
 },
 {
 "id": "noelBas",
-"n": "Chaussette de Noël",
+"n": "Chaussette douillette",
 "c": 8,
-"g": "noel",
+"g": "hiver",
 "cm": 45,
 "by": "h",
 "t": "wall",
@@ -908,7 +908,7 @@ window.ITEMS=[
 "id": "noelBougies",
 "n": "Bougies de l'Avent",
 "c": 6,
-"g": "noel",
+"g": "hiver",
 "cm": 36,
 "by": "w",
 "t": "small",
@@ -924,7 +924,7 @@ window.ITEMS=[
 "id": "noelHoux",
 "n": "Pot de houx",
 "c": 5,
-"g": "noel",
+"g": "hiver",
 "cm": 40,
 "by": "h",
 "t": "small",
@@ -938,9 +938,9 @@ window.ITEMS=[
 },
 {
 "id": "noelSapinTable",
-"n": "Sapin de Noël en pot de jute",
+"n": "Sapin d’hiver en pot de jute",
 "c": 15,
-"g": "noel",
+"g": "hiver",
 "cm": 175,
 "by": "h",
 "t": "floor",
@@ -956,7 +956,7 @@ window.ITEMS=[
 "id": "noelGrandSapin",
 "n": "Grand sapin décoré",
 "c": 0,
-"g": "noel",
+"g": "hiver",
 "cm": 210,
 "by": "h",
 "t": "floor",
@@ -966,13 +966,13 @@ window.ITEMS=[
 "mw": 40,
 "mh": 73,
 "mb": "AAAIAAAAABwAAAAAPAAAAAAcAAAAABgAAAAAPgAAAAB+AAAAAL8AAAAA/wAAAAD/AAAAAP/AAAAD/8AAAAH/gAAAB//gAAAD/+AAAAv/8AAAD//wAAAP//AAAB//+AAAH//wAAA///gAAD///gAAH//+AAA///wAAD///AAA////AAD///4AAH///gABf///gAH////AAf///4AA////AAD///+AAf///8AA////wAf///+AB/////AD////8AP////gB////+AP////wAf////4D/////Af////8B/////wD/////g/////+B/////8D/////w/////+D/////+H/////7f/////P/////8f/////9//////3//////f/////z//////3//////H/////wf/////Bp////AAH//4cAAR//gAAAD/+AAAAP/wAAAA//AAAAB/8AAAAH/wAAAAf/AAAAB/8AAAAD/gAA=",
-"kit": "noel"
+"kit": "hiver"
 },
 {
 "id": "noelCadeaux",
 "n": "Pile de cadeaux",
 "c": 0,
-"g": "noel",
+"g": "hiver",
 "cm": 65,
 "by": "h",
 "t": "floor",
@@ -982,13 +982,13 @@ window.ITEMS=[
 "mw": 40,
 "mh": 54,
 "mb": "AAwcAAAAHjwAAAAbf8AAAB//wAAAf/+AAAD//8AAAP//wAAD///AAAP//8AAAX//wAAAf//AAAB//8AAAH//wAAAP//wAAD///AAA///8AAD///wAAP///AAD///8AAf///wAB////AAH////gAf////wD/////gb////mBv///+wD/////AP////wA/////nm//////z////mfP///+As/////g7/////Dv///4MM////+wP////7A/////sD////+4P////4h/////gH////+Af////4B/////gH////+AP////4A/////gD////+AP////4A/////AD////4AP////AA////4AAP///AA",
-"kit": "noel"
+"kit": "hiver"
 },
 {
 "id": "noelBonhomme",
 "n": "Bonhomme de neige",
 "c": 0,
-"g": "noel",
+"g": "hiver",
 "cm": 95,
 "by": "h",
 "t": "floor",
@@ -998,13 +998,13 @@ window.ITEMS=[
 "mw": 40,
 "mh": 48,
 "mb": "AAAfwAAAAH/gAAAB//gAAAP//AAAB//8AAAH//4AAA///gAAD///AAAf//vAAB//+8AAP//7wAA///+AAD///AAAH//8AAAf//gAAB//+AAQH//4CBgf//gI2B///Bt4P//8Hnw///w4bn///v4D////wAH///+AAP///wAB////AAH///+AAf///wAD////gAf////AA////8AB////gAH///+AAf///4AD////wAP////AA////8AD////wAf////AA////8AD////wAP////AAf///8AB////gAD///+AAH///wAAP//8AAAP//AA",
-"kit": "noel"
+"kit": "hiver"
 },
 {
 "id": "noelTraineau",
-"n": "Traîneau du Père Noël",
+"n": "Traîneau d’hiver",
 "c": 0,
-"g": "noel",
+"g": "hiver",
 "cm": 120,
 "by": "w",
 "t": "floor",
@@ -1014,13 +1014,13 @@ window.ITEMS=[
 "mw": 40,
 "mh": 53,
 "mb": "AADwAAAAA/AAAAAH8AAAAA/+AAAAD/4AAAAP/4AAAAH/wAAAAf7gAAAD/+4AAB//zgAA3//+AAD///8AAP//+4AA////wAD///+AAP///wAA////gAD///8AAP///4AB////8A/////wD/////AH////4Af////v9//////7///////////+P/////w/////+B/////4H/////gf////+A/////4D/////gP////+A/////4D/////gP////+A/////wD/////AP////8A/////wP////+47////zjn///+OeP+B+457////7nv////uO////94/+AAf3j/wAA/8H+AAB/wPgAAB+A==",
-"kit": "noel"
+"kit": "hiver"
 },
 {
 "id": "noelCalendrier",
 "n": "Calendrier de l'Avent",
 "c": 0,
-"g": "noel",
+"g": "hiver",
 "cm": 65,
 "by": "w",
 "t": "wall",
@@ -1030,13 +1030,13 @@ window.ITEMS=[
 "mw": 40,
 "mh": 49,
 "mb": "AB//+AAAf//+AP///////////////////3/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+f/////5//////n/////+//////////////////////////8=",
-"kit": "noel"
+"kit": "hiver"
 },
 {
 "id": "noelGuirlandeLum",
 "n": "Guirlande lumineuse",
 "c": 0,
-"g": "noel",
+"g": "hiver",
 "cm": 160,
 "by": "w",
 "t": "wall",
@@ -1046,13 +1046,13 @@ window.ITEMS=[
 "mw": 40,
 "mh": 15,
 "mb": "gAAAAAGAAAAAAcAAAAADYAAAAAJgAAAABnAAAAAODAAAADAeAAAAeB8AAAD4B8AAA+AB8AAHgAB8AD4AAG///gAACf+QAAAB/4AA",
-"kit": "noel"
+"kit": "hiver"
 },
 {
 "id": "noelLanterne",
-"n": "Lanterne de Noël",
+"n": "Lanterne d’hiver",
 "c": 0,
-"g": "noel",
+"g": "hiver",
 "cm": 40,
 "by": "h",
 "t": "small",
@@ -1062,13 +1062,13 @@ window.ITEMS=[
 "mw": 40,
 "mh": 54,
 "mb": "AAAYAAAAABgAAAAA/gAAAAP/gAAADwHgAAAMAGAAABgAMAAAGAAwAAAYADAAABgAMAAAGP8wAAAf//AAAP//8AAB+/+wAAH//+AAD///zAA////eAD////5AH/////gH/////A/////4P/////h/////4P/////g//////z//////g//////D/////8f/////x//////Hv////8O/////wD////wAP////gA/////AD////8AP////4A////fgD////+AP///74A////3gD////sAP///8AA////4AD////AAP///4AA///+AAD///4AAP///gAA///+AAD///4AAf///wAB////AAH///8A",
-"kit": "noel"
+"kit": "hiver"
 },
 {
 "id": "noelOurs",
 "n": "Ours en peluche",
 "c": 0,
-"g": "noel",
+"g": "hiver",
 "cm": 40,
 "by": "h",
 "t": "small",
@@ -1078,7 +1078,7 @@ window.ITEMS=[
 "mw": 40,
 "mh": 56,
 "mb": "AHx+AAAA///fAAH///+AA////8AD////wAP////AAf///8AB////gAD///+AAP///wAA///+AAD///4AAP///gAAf//+AAB///4AAH///AAAf//8AAB///wAAH///gAA///+AAH///+AB////8AP////4B/////wH/////h/////+P/////+//////9//////3/////+P/////wf////+B/////4P/////gf////+B/////4H/////gf////+B/////4P/////A/////8D/////8P/////4//////3//////f/////9//////z//////P/////8//////x/////+D/////wH//x//AH/+B/4AD/wD/AAD+ABgA==",
-"kit": "noel"
+"kit": "hiver"
 },{"id":"nouvelAnHorlogeMinuit","n":"Horloge de minuit","c":0,"g":"nouvelan","cm":55,"by":"w","t":"wall","surf":0,"iw":295,"ih":520,"mw":40,"mh":71,"mb":"AAEAAAAAAAwAAAAADggAADA/CAAAeD8AAAB4/8MAADn/4wAAAf/gwAAD//HgAgf/+OAHD//44Acn//gAAj///wAAP///AAB///+YCP///8AJ////4AH////gA/////Yn////8Af////4D/////wf/////B/////+P/////4//////z//////f/////9//////3///////////////////////////////////////////////////////////////////////////////3//////f/////9//////3//////P/////8//////j/////+P/////w//////H/////5f/////EP////8wf////gA////8Ab////iDn///+MOf///x4A////PwB///4+AD//+B4Bn//wPgGH/+AyA8P/wAADwf+BAAGAfwOAAAh+A4AACBgDgAAAACAAAAAAAAAAAIAAAA==","kit":"nouvelan"},{"id":"nouvelAnGuirlandeEtoiles","n":"Guirlande d'étoiles dorées","c":0,"g":"nouvelan","cm":150,"by":"w","t":"wall","surf":0,"iw":520,"ih":190,"mw":40,"mh":15,"mb":"gAAAAAEQAAAABTgAAAAILwAAADQz4AAN7DqQADGONs4AyB4Mg9ueOAc0ORBYA3SjXGAAYdZNgAA9kyGAADg/gQAAADgAAAAAOAAA","kit":"nouvelan"},{"id":"nouvelAnFeuArtifice","n":"Feu d'artifice doux","c":0,"g":"nouvelan","cm":100,"by":"w","t":"wall","surf":0,"iw":249,"ih":520,"mw":40,"mh":84,"mb":"AAAgYAAABiBgAAEAMMMAA4IUywADgxWAAAOQV+zAABgf7cwACY/zDAABv9YADhCL5AAO2M/uAADsT/gUADZn8PQeGubxgCfs7usNAPfi7rwQP/7M8H8z/9nCY9v9278AYf+34Afa/72AA///+38Pvf////////+A4H9//nxB///9/wH///vAD///9rA/////mnZ////wwf9///zHl///xwz////jGf////kzv///mCT///zGDPf//mIf///+sBO3//+RN+f//8EmT///jC4f//8kDL///6QJs2/lgAEST/aAMTbf9sAzNt92xBA23DbOAibcEE4DJMwQDgBAXPsgBNhNkyAH0k2APAPgabR4HcNJgeAH8wkn+A/wewP4E/ErJ/AH2Qtj4AHtCmPwAzEKA1gDEYpiAAMRmkYYAAiaBAAACJiMAAIMyIgAAATIgAAAREWBgAD0RYGAAPJFgAAA4kEAAADiQQAAAAIJBAAAARsMAAABCwwAABiIAAAAGIgAAAAACAAAAAAAGAAAAAAAAAAAAAAAAAAAgAAAAQgAAAABCAAA","kit":"nouvelan"},{"id":"nouvelAnTableFete","n":"Petite table de fête","c":0,"g":"nouvelan","cm":95,"by":"w","t":"floor","surf":0,"iw":482,"ih":520,"mw":40,"mh":43,"mb":"AAAAGAAAAAAYAAACAZgAAAMBmAAAB5HYAADP+dsAAM/53wAAf///AAB////AAP///8AD////4A/////wD/////gf////+B/////8P/////w//////D/////8P/////4//////n/////+f/////5////////////////////////////////+P/////4//////B/////4B/////gH////8AP///8AAP///wAAzv8PAAGAfgMAA4BgAcADAGABwAAAYACAAABgAAAAAOAAAAAAwAAAAADAAAA=","kit":"nouvelan"},{"id":"nouvelAnChatNoeud","n":"Chat de la Saint-Sylvestre","c":0,"g":"nouvelan","cm":55,"by":"h","t":"floor","surf":0,"iw":292,"ih":520,"mw":40,"mh":71,"mb":"AAACAAAAAAAAAAAAADAAAAAQcAAADAD4AAAMAfgAAAED+AACAA/8YABAf/xgAfP//GAB///8AAH///4AAf///xAB////gAD///+AAP///8AA////wAD////AAP///8AA////wAD////ADP///8Ac////wAz////AAH///8AA////wAB////AAH///4wEP///zAQ////AAD///+AAf///4AB////gAP///+AA////8AX////wAf////AD////8AP////yB/////AP////8A/////gD////+Af////4B/////gH////+A/////4D/////gf////+R/////5H/////wf/////B/////8H/////0f/////B/////4H/////wf/////h//////H/////+f/////8/////////////////////////////////P/////8f/////gP////8AP////AAA/+AAA==","kit":"nouvelan"},{"id":"nouvelAnBoulesArgentees","n":"Boules dorées et argentées","c":0,"g":"nouvelan","cm":45,"by":"w","t":"small","surf":0,"iw":384,"ih":520,"mw":40,"mh":54,"mb":"AAAeAAAABj8AAAAGf4AAAcZ/gAAD8P+AAAf4/yAAB/3/IAAH//4DAAf/+AMAB//wgAAD//h/AAf///+AD///+8Af///94B////zgP////vA/////kD/////AP////+A/////8H/////4f/////g//////D/////8P/////wf/////B/////8H/////wf/////D/////8P/////x//////H/////4f/////D/////8H/////8//////z/////4P/////4f////7h/////MB/////AB/////AE////8AR////4Af///TgD///6GAf///J4D///8fgPD//z8A4P//fgDgH/D8AMAaAGAAAAAAYA","kit":"nouvelan"},{"id":"nouvelAnBougiesDorees","n":"Bougies dorées","c":0,"g":"nouvelan","cm":40,"by":"h","t":"small","surf":0,"iw":286,"ih":520,"mw":40,"mh":73,"mb":"AAAABgAAAAAOAAAAAA4AAAAAH8AAADAfwAAAMB/AAAAAH8AAAAAfwAAIAA/AABwAH4AAPgAGAAB/DA+AAH+eH4AAf54fgAB/nh+AAH/eH4ACf4AfgAB/gB+AAD8BH4AAHxAfgAA/AB+QAP/hH5gB/+OfmAH/45+YAf/gH4AB/+AfgAH/4B+AAf/vH4AB//+fgA3//5+AAf//34AB////gAH//9+AAf//35AB///fmAn//9+YAf//34AB//+fgAH//9+ADf///5Af////gB////+AH////5Af////mCf///+YN////4B/////4H/////gf////+AH////wD////Mf////8B////wH/////sf////w//////G/////8f////Y//////z/////8P/////7//////v/////+P/////4D/////h/////4H/////ABf//84AF7/v0QAAfGfDAADgY8AAAOIAAAAAAAAAA=","kit":"nouvelan"},{"id":"nouvelAnCarteVoeux","n":"Carte de vœux","c":0,"g":"nouvelan","cm":45,"by":"w","t":"small","surf":0,"iw":313,"ih":520,"mw":40,"mh":66,"mb":"AACAAAAAABgAAAAACAAAAAwAAAABBAEMAAMAAB4AB8EADgAHwRwOAAOAPgAAB8h/AAABAP+AYAAB/8BgACP/4kgYB//wABAP//gEA////8QD////4Af////wT/////gP////+A/////6D/////cP////+g/////4b/////pP////+h/////8P/////w//////n//////f/////9//////3//////f/////9/////////////f/////9/////////////f/////9//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////3/////8","kit":"nouvelan"}, { "id": "bedsideLamp", "n": "Lampe de chevet", "c": 12, "g": "maison", "cm": 45, "by": "h", "t": "small", "surf": 0, "iw": 378, "ih": 520, "mw": 40, "mh": 55, "mb": "AAGAAAAD///gAAf///AAB///8AAH///wAA////AAD///+AAP///4AA////gAD///+AAf///4AB////gAH////AAf///8AD////wAP////AA////8AD////4AP////gB////+AH////4Af////wB/////AP////8Af////wAf///8AAH//8AAAAPgAAAAA8AAAAADwAAAAAHAAAAAAcAAAAADwAAAAAPAAAAAA8AAAAADwAAAAAPgAAAAP/wAAAB//wAAAP//gAAB///AAAH//8AAA///wAAD///gAAP///AAA////wAD///AAAH//8AAAf//gAAA//+AAAB//wAAAAfwA8AAAAAPwAAAAA+AAAAAAAA=" }, { "id": "chandelier", "n": "Lustre", "c": 40, "g": "maison", "cm": 75, "by": "w", "t": "wall", "surf": 0, "iw": 346, "ih": 520, "mw": 40, "mh": 60, "mb": "AAAAAAAAABAAAAAAGAAAAAAYAAAAABgAAAAAGAAAAAAYAAAAABgAAAAAGAAAAAAYAAAAABgAAAAAGAAAAAAYAAAAABgAAAAA/wAAAAD/AAAAADwAAAAAGAAAAAAYAAAAABgAAAAHmMAAAAHdgAAAANsAAAABfoAAAAH+AAAAAX8AAAAAXkAAABDbQAAAPttcAAAum3QAAA+dcAA4O538HDx5mdg8fuGZ4D5//9nYPjt/29w8Of/buRw///+7nH///v/+//9+//7//3///9//+9+a2/7//RoY3/77OB7//75wH////8gcv/75CDScGLgIOr/b/AA56xpzCBDJGPAAAA2ZkAAAjMu4AAAcfrgAAAwYuAAAABgQAAAAGAAAAAAcAAAAABwAAAAAGAAA" }, { "id": "arcFloorLamp", "n": "Lampadaire", "c": 30, "g": "maison", "cm": 170, "by": "h", "t": "floor", "surf": 0, "iw": 221, "ih": 520, "mw": 22, "mh": 52, "mb": "AAAAH/4Af/gB/+AP/8A//wD//Af/+B//4H//g///D//8P//x///n//+P//4D/wAAwAAHgAAOAAAwAADAAAMAAAwAADAAAMAAAwAADAAAMAAAwAADAAAMAAAwAADAAAMAAAwAADAAAMAAAwAADAAAeAAB4AAHgAAeAAB4AB/+AP/8B//wf//g//8A//AAAAA=" },{id:'welcomeCat',n:'Petit chat',c:0,g:'maison',cm:60,by:'h',t:'small',surf:0,iw:365,ih:520,mw:40,mh:57,mb:'AAAAAAAAAAAAAAAPAADgAA+AAeAAD8AH8AAP///wAA////AAD///8AAP///gAA///+AAD///4AAP///gAA///+AAD///4AAP///wAA////AAD///8AAP///wAA///+AAD///4AAH///AAAP//8AAAf//gAAD///AAAf//8AAB///4AAP///gAA///+AAD///4AAf///gAB////AAP///8AA////wAH////AAf///8AD////4AP////gA////+AH////8Af////wB/////AH////8Af////wB/////AP////8D/////wf////+B/////4P/////A/////8D/////wP/////Af////4A//f34AA/48GAAAAAAAAAAAAAAA'}];window.SCENES=[
 {
 "id": "dehors",
@@ -1188,7 +1188,7 @@ window.ITEMS=[
 ];
 window.CONFIG={
  donateUrl:"https://www.paypal.com/donate/?business=CL3A8GP9U3PNU&no_recurring=0&item_name=Si+cette+petite+maison+vous+pla%C3%AEt%2C+vous+pouvez+m%27aider+%C3%A0+la+faire+grandir+gr%C3%A2ce+%C3%A0+un+petit+don.+Merci+du+fond+du+c%C5%93ur+&currency_code=EUR",
- kitButtonId:"VCTHSPEUZEQ92",   // bouton « Acheter » PayPal du kit de Noël
+ kitButtonId:"VCTHSPEUZEQ92",   // bouton « Acheter » PayPal du kit d’hiver
  kitUrl:"",
  kitPrice:2.99,kit2ButtonId:"M92VBYRVTJFC6",kit2Price:2.99,kit2Codes:["267kx6lzezh"],
  kitCodes:["i2ulr6516e", "1s1k6vydb8l", "w0j9zfg7co", "81niq7hjym", "snmz3qbll5", "dhjmhx2k66", "1ufhoyn4mk1", "c9i654s6kb", "22ykj5pa3x5", "51hedvbtmy", "27jdiefjaso", "297x6l97a3", "1w60fmog4sh", "57huqp6b7i", "1inhfvek71o", "2b2lfsh2sh9", "yfmgsihv4c", "x1szj1vgi6", "1qzokcf4ztm", "1b4i1b0dt8c", "2cr6d9or562", "3cco0g93nh", "2e2g96e5jgm", "24b3snjl6bq", "1vlzmcjnbt9", "5cmy4lmoda", "1tx45iwfaxe", "4o3bqqn8ni", "1juhbdsn64d", "1hs9wxnjph1"]
